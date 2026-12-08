@@ -1,5 +1,8 @@
 ﻿
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using StreamGuide.Entity;
 
 namespace StreamGuide.Rules
 {
@@ -10,7 +13,7 @@ namespace StreamGuide.Rules
 
         public RateLimitRule()
         {
-            messageLimit = 0;
+            messageLimit = 5;
             score = 0;
         }
 
@@ -26,7 +29,8 @@ namespace StreamGuide.Rules
             set
             {
                 if (value <= 0)
-                    throw new ArgumentException("Message limit must be greater than zero");
+                    throw new ArgumentException(
+                        "Message limit must be greater than zero");
 
                 messageLimit = value;
             }
@@ -44,17 +48,23 @@ namespace StreamGuide.Rules
             }
         }
 
-        public override int ScoreMessage(string message)
+        public override int ScoreMessage(
+            ChatMessage message,
+            List<ChatMessage> recentMessages)
         {
-            if (string.IsNullOrWhiteSpace(message))
+            if (message == null || recentMessages == null)
                 return 0;
 
-            int wordCount = message.Split(
-                ' ',
-                StringSplitOptions.RemoveEmptyEntries
-            ).Length;
+            DateTime oneMinuteAgo = message.PostedAt.AddMinutes(-1);
 
-            if (wordCount > MessageLimit)
+            int messageCount = recentMessages.Count(m =>
+                m.ViewerID == message.ViewerID &&
+                m.StreamID == message.StreamID &&
+                m.PostedAt >= oneMinuteAgo &&
+                m.PostedAt <= message.PostedAt
+            );
+
+            if (messageCount > MessageLimit)
                 return Score;
 
             return 0;

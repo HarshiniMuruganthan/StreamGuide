@@ -1,6 +1,7 @@
-﻿using System;
-
+﻿
 using System;
+using System.Collections.Generic;
+using StreamGuide.Entity;
 
 namespace StreamGuide.Rules
 {
@@ -45,12 +46,15 @@ namespace StreamGuide.Rules
             }
         }
 
-        public override int ScoreMessage(string message)
+        public override int ScoreMessage(
+            ChatMessage message,
+            List<ChatMessage> recentMessages)
         {
-            if (string.IsNullOrWhiteSpace(message))
+            if (message == null || string.IsNullOrWhiteSpace(message.Content))
                 return 0;
 
-            if (message.Contains(Keyword, StringComparison.OrdinalIgnoreCase))
+            if (message.Content.Contains(
+                Keyword, StringComparison.OrdinalIgnoreCase))
                 return Score;
 
             return 0;

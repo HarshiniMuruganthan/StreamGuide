@@ -28,17 +28,40 @@ class Program
         Console.WriteLine("Message: " + message.Content);
         Console.WriteLine("Action: " + action.ActionType);
         Console.WriteLine("Banned Term: " + term.Term);
+
+
         List<ModerationRule> rules = new List<ModerationRule>();
+
         rules.Add(new KeywordRule("badword", 50));
         rules.Add(new RateLimitRule(5, 20));
+
+        // Create recent messages for testing rate limit
+        List<ChatMessage> recentMessages = new List<ChatMessage>();
+
+        recentMessages.Add(message);
+
+        for (int i = 1; i <= 5; i++)
+        {
+            recentMessages.Add(new ChatMessage(
+                i + 1,
+                1,
+                1,
+                "Test message",
+                message.PostedAt.AddSeconds(-i * 5),
+                "Active"
+            ));
+        }
 
         Console.WriteLine("\nModeration Results:");
 
         foreach (ModerationRule rule in rules)
         {
-            int score = rule.ScoreMessage(message.Content);
+            int score = rule.ScoreMessage(message, recentMessages);
             Console.WriteLine("Score: " + score);
         }
+
+
+
 
         Console.WriteLine("\nValidation Testing:");
 
