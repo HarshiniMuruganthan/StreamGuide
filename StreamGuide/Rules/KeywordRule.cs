@@ -7,7 +7,7 @@ namespace StreamGuide.Rules
 {
     public class KeywordRule : ModerationRule
     {
-        private string keyword;
+        private string keyword=string.Empty;
         private int score;
 
         public KeywordRule()
