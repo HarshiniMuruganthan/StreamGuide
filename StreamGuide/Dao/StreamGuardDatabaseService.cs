@@ -5,7 +5,7 @@ using StreamGuide.Util;
 using Stream = StreamGuide.Entity.Stream;
 namespace StreamGuide.Dao
 {
-    public class StreamGuardDatabaseService : IStreamGuardService
+    public class StreamGuardDatabaseService : IStreamGuardService, IStreamGuardDao
     {
         private readonly string connectionString;
 

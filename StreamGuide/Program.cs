@@ -42,7 +42,7 @@ class Program
         const int testDurationSeconds = 5;
 
         Console.WriteLine(
-            "========== FULL PIPELINE PERFORMANCE TEST ==========\n");
+            "==========  PERFORMANCE TEST ==========\n");
 
         // Create 50 live streams
         var streams = Enumerable.Range(1, streamCount)

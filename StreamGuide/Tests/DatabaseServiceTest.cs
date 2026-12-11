@@ -17,7 +17,7 @@ namespace StreamGuide.Tests
                 // Test 1: Start Stream
                 var stream = service.StartStream(
                     1,
-                    "Sprint 4 Database Test"
+                    "Database Test"
                 );
 
                 Console.WriteLine("TC01 - Start Stream: PASSED");

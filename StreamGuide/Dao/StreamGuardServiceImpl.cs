@@ -20,11 +20,23 @@ namespace StreamGuide.Dao
 
         private readonly object serviceLock = new object();
 
+        // DAO dependency
+        private readonly IStreamGuardDao? streamGuardDao;
+
         private readonly EscalationFanOut escalationFanOut =
             new EscalationFanOut();
 
+        // Default constructor
         public StreamGuardServiceImpl()
+            : this(null)
         {
+        }
+
+        // Constructor with DAO dependency injection
+        public StreamGuardServiceImpl(IStreamGuardDao? streamGuardDao)
+        {
+            this.streamGuardDao = streamGuardDao;
+
             rules.Add(new KeywordRule("badword", 50));
             rules.Add(new RateLimitRule(5, 20));
         }
@@ -102,9 +114,8 @@ namespace StreamGuide.Dao
         }
 
         // Post Message
-
         public ChatMessage PostMessage(
-                    int streamId, int viewerId, string content)
+            int streamId, int viewerId, string content)
         {
             ChatMessage message;
             int score;
@@ -170,7 +181,7 @@ namespace StreamGuide.Dao
                         DateTime.Now
                     ));
 
-                    _=escalationFanOut.NotifyAsync(message);
+                    _ = escalationFanOut.NotifyAsync(message);
                 }
                 else
                 {
@@ -180,7 +191,6 @@ namespace StreamGuide.Dao
 
             return message;
         }
-
 
         // Score Message
         public int ScoreMessage(int messageId)
@@ -264,6 +274,17 @@ namespace StreamGuide.Dao
         public void BanViewer(
             int viewerId, int streamId, TimeSpan duration)
         {
+            if (duration <= TimeSpan.Zero)
+            {
+                throw new ArgumentException(
+                    "Ban duration must be greater than zero.");
+            }
+
+            // Save ban through DAO if provided
+            streamGuardDao?.BanViewer(
+                viewerId, streamId, duration);
+
+            // Maintain in-memory ban
             lock (serviceLock)
             {
                 string banKey = $"{viewerId}_{streamId}";
