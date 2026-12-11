@@ -241,6 +241,25 @@ namespace StreamGuide.Dao
             }
         }
 
+        // Allow Message
+        public void AllowMessage(int messageId)
+        {
+            lock (serviceLock)
+            {
+                ChatMessage message = FindMessage(messageId);
+
+                message.Status = "Visible";
+
+                actions.Add(new ModerationAction(
+                    actions.Count + 1,
+                    messageId,
+                    "Allow",
+                    "Approved by human moderator",
+                    DateTime.Now
+                ));
+            }
+        }
+
         // Ban Viewer
         public void BanViewer(
             int viewerId, int streamId, TimeSpan duration)

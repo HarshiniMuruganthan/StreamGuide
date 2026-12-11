@@ -10,11 +10,27 @@ using StreamGuide.Dao;
 using StreamGuide.Entity;
 using StreamGuide.Services;
 using StreamGuide.Exceptions;
+using StreamGuide.Util;
+using StreamGuide.Main;
 
 class Program
 {
     static async Task Main(string[] args)
     {
+        try
+        {
+            using var connection = DBConnection.GetConnection();
+            connection.Open();
+
+            Console.WriteLine("SQL Server Connected Successfully!");
+            Console.WriteLine("Database: " + connection.Database);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Database Connection Failed!");
+            Console.WriteLine(ex.Message);
+        }
+
         StreamGuardServiceImpl service =
             new StreamGuardServiceImpl();
 
@@ -25,7 +41,8 @@ class Program
         const int workerCount = 10;
         const int testDurationSeconds = 5;
 
-        Console.WriteLine("========== FULL PIPELINE PERFORMANCE TEST ==========\n");
+        Console.WriteLine(
+            "========== FULL PIPELINE PERFORMANCE TEST ==========\n");
 
         // Create 50 live streams
         var streams = Enumerable.Range(1, streamCount)
@@ -41,7 +58,7 @@ class Program
         using CancellationTokenSource cts =
             new CancellationTokenSource();
 
-        // Create one producer for each stream
+        // Create producers
         var producerTasks = streams.Select(stream =>
         {
             ChatMessageProducer producer =
@@ -69,7 +86,6 @@ class Program
                             message.Content
                         );
 
-                        // Includes queue waiting and moderation time
                         double latency =
                             (DateTime.Now - message.PostedAt)
                             .TotalMilliseconds;
@@ -90,7 +106,6 @@ class Program
 
         Stopwatch totalTimer = Stopwatch.StartNew();
 
-        // Run test for 5 seconds
         await Task.Delay(
             TimeSpan.FromSeconds(testDurationSeconds));
 
@@ -106,15 +121,14 @@ class Program
             // Expected cancellation
         }
 
-        // Complete channel after producers finish
         channel.Writer.TryComplete();
 
-        // Allow consumers to process remaining messages
+        // Process remaining messages
         await Task.WhenAll(consumerTasks);
 
         totalTimer.Stop();
 
-        // Calculate results
+        // Calculate performance results
         double averageLatency =
             latencies.Count > 0 ? latencies.Average() : 0;
 
@@ -152,17 +166,16 @@ class Program
 
         Console.WriteLine(
             "\n========== FULL PIPELINE TEST COMPLETED ==========");
+
         // REPEAT OFFENDER SWEEP TEST
+        Console.WriteLine(
+            "\n========== REPEAT OFFENDER SWEEP TEST ==========");
 
-        Console.WriteLine("\n========== REPEAT OFFENDER SWEEP TEST ==========");
-
-        // Create a viewer
         Viewer viewer = new Viewer(
             200, "TestViewer", "test@gmail.com");
 
         service.AddViewer(viewer);
 
-        // Post messages that trigger moderation actions
         service.PostMessage(
             streams[0].StreamID,
             viewer.ViewerID,
@@ -173,7 +186,6 @@ class Program
             viewer.ViewerID,
             "This contains badword again");
 
-        // Start the repeat offender sweep
         RepeatOffenderSweep sweep =
             new RepeatOffenderSweep(service);
 
@@ -186,10 +198,8 @@ class Program
             TimeSpan.FromSeconds(2)
         );
 
-        // Wait for the scheduled sweep
         await Task.Delay(3000);
 
-        // Stop the sweep
         sweepCts.Cancel();
 
         try
@@ -202,7 +212,10 @@ class Program
         }
 
         Console.WriteLine("Repeat offender sweep test completed.");
-        Console.WriteLine("\n========== ESCALATION FAN-OUT TEST ==========");
+
+        // ESCALATION FAN-OUT TEST
+        Console.WriteLine(
+            "\n========== ESCALATION FAN-OUT TEST ==========");
 
         ChatMessage testMessage = new ChatMessage
         {
@@ -225,5 +238,97 @@ class Program
         fanOut.DisplayStreamerEvents();
 
         Console.WriteLine("\nEscalation Fan-Out Test Completed!");
+
+        // DATABASE TEST
+        StreamGuide.Tests.DatabaseServiceTest.Run();
+
+        // SPRINT 4 MAIN MENU
+        while (true)
+        {
+            Console.WriteLine(
+                "\n========== STREAMGUARD MAIN MENU ==========");
+
+            Console.WriteLine("1. View Live Dashboard");
+            Console.WriteLine("2. Resolve Escalated Message");
+            Console.WriteLine("3. Verify Viewer Ban");
+            Console.WriteLine("4. Exit");
+            Console.WriteLine(" 5.Lift Viewer Ban");
+            Console.Write("Enter choice: ");
+
+            string? choice = Console.ReadLine();
+
+
+            switch (choice)
+            {
+                case "1":
+                    MainModule.ShowDashboard(service);
+                    break;
+
+                case "2":
+                    MainModule.ResolveEscalatedMessage(service);
+                    break;
+
+                case "3":
+                    {
+                        StreamGuardDatabaseService verifyService =
+                            new StreamGuardDatabaseService();
+
+                        Console.Write("Enter database Stream ID: ");
+                        int verifyStreamId =
+                            Convert.ToInt32(Console.ReadLine());
+
+                        Console.Write("Enter database Viewer ID: ");
+                        int verifyViewerId =
+                            Convert.ToInt32(Console.ReadLine());
+
+                        bool isBanned = verifyService.IsViewerBanned(
+                            verifyViewerId, verifyStreamId);
+
+                        if (isBanned)
+                        {
+                            Console.WriteLine(
+                                "TEST PASSED: Viewer is currently banned.");
+                        }
+                        else
+                        {
+                            Console.WriteLine(
+                                "Viewer is not currently banned.");
+                        }
+
+                        break;
+                    }
+
+                case "4":
+                    Console.WriteLine("StreamGuard application closed.");
+                    return;
+
+                case "5":
+                    {
+                        StreamGuardDatabaseService liftBanService =
+                            new StreamGuardDatabaseService();
+
+                        Console.Write("Enter database Viewer ID: ");
+                        int liftViewerId =
+                            Convert.ToInt32(Console.ReadLine());
+
+                        Console.Write("Enter database Stream ID: ");
+                        int liftStreamId =
+                            Convert.ToInt32(Console.ReadLine());
+
+                        liftBanService.LiftBan(
+                            liftViewerId, liftStreamId);
+
+                        Console.WriteLine(
+                            "Viewer ban lifted successfully.");
+
+                        break;
+                    }
+
+                default:
+                    Console.WriteLine("Invalid choice.");
+                    break;
+            }
+
+        }
     }
 }
