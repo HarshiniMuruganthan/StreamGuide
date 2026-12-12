@@ -101,11 +101,24 @@ namespace StreamGuide.Tests
 
                 Console.WriteLine("TC10 - Escalate Message: PASSED");
                 // Test 12: Verify moderator-created database ban
+                // Test 12: Verify moderator-created database ban
+
+                var moderatorStream = service.StartStream(
+                    1,
+                    "Moderator Ban Test"
+                );
+
+                service.BanViewer(
+                    3,
+                    moderatorStream.StreamID,
+                    TimeSpan.FromMinutes(5)
+                );
+
                 try
                 {
                     service.PostMessage(
+                        moderatorStream.StreamID,
                         3,
-                        1,
                         "Testing moderator database ban"
                     );
 

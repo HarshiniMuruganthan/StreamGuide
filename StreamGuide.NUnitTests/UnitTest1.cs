@@ -9,7 +9,11 @@ using System.Collections.Generic;
 using StreamEntity = StreamGuide.Entity.Stream;
 using Moq;
 using System.Diagnostics;
-
+using System.Collections.Concurrent;
+using System.Linq;
+using System.Threading;
+using System.Threading.Channels;
+using System.Threading.Tasks;
 
 
 namespace StreamGuide.NUnitTests
@@ -366,16 +370,21 @@ namespace StreamGuide.NUnitTests
 
 
         // TC10: Performance and latency test
+
+        // TC10: Concurrent performance and latency test
         [Test]
-        public void ModerationPipeline_ShouldProcessMessagesWithinOneSecond()
+        public async Task ModerationPipeline_ShouldProcessMessagesWithinOneSecond()
         {
             // Arrange
             var service = new StreamGuardServiceImpl();
 
+            const int streamCount = 50;
+            const int workerCount = 10;
+            const int testDurationSeconds = 5;
+
             var streams = new List<StreamGuide.Entity.Stream>();
 
-            // Create 50 live streams
-            for (int i = 1; i <= 50; i++)
+            for (int i = 1; i <= streamCount; i++)
             {
                 var stream = service.StartStream(
                     i, $"Performance Test Stream {i}");
@@ -383,42 +392,114 @@ namespace StreamGuide.NUnitTests
                 streams.Add(stream);
             }
 
-            double maximumLatency = 0;
-            int totalMessages = 0;
+            Channel<ChatMessage> channel =
+                Channel.CreateBounded<ChatMessage>(1000);
 
-            // Act
-            foreach (var stream in streams)
+            ConcurrentBag<double> latencies =
+                new ConcurrentBag<double>();
+
+            using CancellationTokenSource cts =
+                new CancellationTokenSource();
+
+            // Create 50 concurrent producers
+            var producerTasks = streams.Select(stream =>
             {
-                for (int i = 1; i <= 5; i++)
+                ChatMessageProducer producer =
+                    new ChatMessageProducer(channel.Writer);
+
+                return producer.ProduceAsync(
+                    stream.StreamID,
+                    1000 + stream.StreamID,
+                    cts.Token);
+            }).ToList();
+
+            // Create 10 consumer workers
+            var consumerTasks = Enumerable.Range(0, workerCount)
+                .Select(async worker =>
                 {
-                    Stopwatch stopwatch = Stopwatch.StartNew();
-
-                    service.PostMessage(
-                        stream.StreamID,
-                        (stream.StreamID * 100) + i,
-                        "Hello everyone!");
-
-                    stopwatch.Stop();
-
-                    double latency = stopwatch.Elapsed.TotalMilliseconds;
-
-                    if (latency > maximumLatency)
+                    await foreach (ChatMessage message in
+                        channel.Reader.ReadAllAsync())
                     {
-                        maximumLatency = latency;
-                    }
+                        try
+                        {
+                            service.PostMessage(
+                                message.StreamID,
+                                message.ViewerID,
+                                message.Content);
 
-                    totalMessages++;
-                }
+                            double latency =
+                                (DateTime.Now - message.PostedAt)
+                                .TotalMilliseconds;
+
+                            latencies.Add(latency);
+                        }
+                        catch (ViewerBannedException)
+                        {
+                            // Expected moderation exception
+                        }
+                        catch (StreamNotLiveException)
+                        {
+                            // Expected if a stream is no longer live
+                        }
+                    }
+                }).ToList();
+
+            // Act: Run the simulation for 5 seconds
+            await Task.Delay(
+                TimeSpan.FromSeconds(testDurationSeconds));
+
+            // Stop producers
+            cts.Cancel();
+
+            try
+            {
+                await Task.WhenAll(producerTasks);
+            }
+            catch (OperationCanceledException)
+            {
+                // Expected cancellation
             }
 
+            // Complete channel and process remaining messages
+            channel.Writer.TryComplete();
+
+            await Task.WhenAll(consumerTasks);
+
+            // Calculate results
+            double maximumLatency =
+                latencies.Count > 0 ? latencies.Max() : 0;
+
+            double averageLatency =
+                latencies.Count > 0 ? latencies.Average() : 0;
+
+            double messagesPerSecond =
+                latencies.Count / (double)testDurationSeconds;
+
             // Assert
-            Assert.That(totalMessages, Is.EqualTo(250));
+            Assert.That(streams.Count, Is.EqualTo(50));
 
             Assert.That(
-                maximumLatency,
-                Is.LessThan(1000),
-                "Moderation decision exceeded one second.");
+                latencies.Count,
+                Is.GreaterThan(0),
+                "No messages were processed.");
+
+            Assert.That(
+                latencies.All(x => x < 1000),
+                Is.True,
+                "At least one moderation decision exceeded one second.");
+
+            // Display performance results
+            TestContext.WriteLine("========== TC10 PERFORMANCE RESULTS ==========");
+            TestContext.WriteLine($"Total Streams: {streamCount}");
+            TestContext.WriteLine($"Consumer Workers: {workerCount}");
+            TestContext.WriteLine($"Total Messages: {latencies.Count}");
+            TestContext.WriteLine($"Messages Per Second: {messagesPerSecond:F2}");
+            TestContext.WriteLine($"Average Latency: {averageLatency:F2} ms");
+            TestContext.WriteLine($"Maximum Latency: {maximumLatency:F2} ms");
+            TestContext.WriteLine($"Messages Below 1 Second: {latencies.Count(x => x < 1000)}");
+            TestContext.WriteLine($"Messages Above 1 Second: {latencies.Count(x => x >= 1000)}");
         }
+
 
         // TC11: EndStream with invalid stream ID
         [Test]
