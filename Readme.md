@@ -281,22 +281,7 @@ The project includes:
 
 The database integration workflow verifies stream creation, message posting, message scoring, message hiding, stream termination, viewer banning, ban validation, ban removal, and message escalation.
 
-## 13. Screenshots
-
-The following screenshots can be included as project evidence:
-
-1. SQL Server connection success.
-2. Concurrent performance test results.
-3. Repeat offender sweep.
-4. Escalation fan-out.
-5. Database integration test results.
-6. Live dashboard.
-7. Moderator escalation and ban action.
-8. Viewer ban verification.
-9. Successful ban removal.
-10. NUnit test execution results.
-
-## 14. Conclusion
+## 13. Conclusion
 
 StreamGuard demonstrates the implementation of a real-time chat moderation platform using C#, .NET, SQL Server, object-oriented programming, asynchronous processing, concurrency, and automated testing.
 

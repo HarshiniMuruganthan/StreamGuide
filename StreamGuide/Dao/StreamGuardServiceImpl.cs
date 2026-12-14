@@ -23,6 +23,7 @@ namespace StreamGuide.Dao
         // DAO dependency
         private readonly IStreamGuardDao? streamGuardDao;
 
+        // Escalation notification service
         private readonly EscalationFanOut escalationFanOut =
             new EscalationFanOut();
 
@@ -44,7 +45,7 @@ namespace StreamGuide.Dao
         // Find Message
         private ChatMessage FindMessage(int messageId)
         {
-            ChatMessage message = messages.Find(
+            ChatMessage? message = messages.Find(
                 m => m.MessageID == messageId);
 
             if (message == null)
@@ -55,6 +56,7 @@ namespace StreamGuide.Dao
 
             return message;
         }
+
         // Validate whether a stream exists and is live
         private void ValidateLiveStream(int streamId)
         {
@@ -88,20 +90,35 @@ namespace StreamGuide.Dao
 
         // Start Stream
         public StreamGuide.Entity.Stream StartStream(
-            int streamerId, string title)
+            int streamerId,
+            string title)
         {
             lock (serviceLock)
             {
-                var stream = new StreamGuide.Entity.Stream
+                StreamGuide.Entity.Stream stream;
+
+                if (streamGuardDao != null)
                 {
-                    StreamID = streams.Count + 1,
-                    StreamerID = streamerId,
-                    Title = title,
-                    StartedAt = DateTime.Now,
-                    Status = "Live"
-                };
+                    // Save stream in SQL Server
+                    stream = streamGuardDao.StartStream(
+                        streamerId,
+                        title);
+                }
+                else
+                {
+                    // In-memory fallback
+                    stream = new StreamGuide.Entity.Stream
+                    {
+                        StreamID = streams.Count + 1,
+                        StreamerID = streamerId,
+                        Title = title,
+                        StartedAt = DateTime.Now,
+                        Status = "Live"
+                    };
+                }
 
                 streams.Add(stream);
+
                 return stream;
             }
         }
@@ -120,6 +137,10 @@ namespace StreamGuide.Dao
                         "Stream not found or already ended.");
                 }
 
+                // Update SQL Server
+                streamGuardDao?.EndStream(streamId);
+
+                // Update in-memory data
                 stream.EndedAt = DateTime.Now;
                 stream.Status = "Ended";
             }
@@ -127,7 +148,9 @@ namespace StreamGuide.Dao
 
         // Post Message
         public ChatMessage PostMessage(
-      int streamId, int viewerId, string content)
+            int streamId,
+            int viewerId,
+            string content)
         {
             ChatMessage message;
             int score;
@@ -135,41 +158,58 @@ namespace StreamGuide.Dao
 
             lock (serviceLock)
             {
-                var stream = streams.Find(
-                    s => s.StreamID == streamId);
+                // Validate stream
+                ValidateLiveStream(streamId);
 
-                if (stream == null || stream.Status != "Live")
-                    throw new StreamNotLiveException();
-
+                // Check in-memory ban
                 string banKey = $"{viewerId}_{streamId}";
 
                 if (bannedViewers.ContainsKey(banKey))
                 {
                     if (bannedViewers[banKey] > DateTime.Now)
+                    {
                         throw new ViewerBannedException();
+                    }
 
                     bannedViewers.Remove(banKey);
                 }
 
-                message = new ChatMessage
+                // Save message through DAO when available
+                if (streamGuardDao != null)
                 {
-                    MessageID = messages.Count + 1,
-                    StreamID = streamId,
-                    ViewerID = viewerId,
-                    Content = content,
-                    PostedAt = DateTime.Now,
-                    Status = "Pending"
-                };
+                    message = streamGuardDao.PostMessage(
+                        streamId,
+                        viewerId,
+                        content);
+                }
+                else
+                {
+                    // In-memory fallback
+                    message = new ChatMessage
+                    {
+                        MessageID = messages.Count + 1,
+                        StreamID = streamId,
+                        ViewerID = viewerId,
+                        Content = content,
+                        PostedAt = DateTime.Now,
+                        Status = "Pending"
+                    };
+                }
 
+                // Store message in memory for dashboard and rules
                 messages.Add(message);
 
+                // Calculate moderation score
                 score = 0;
 
                 foreach (ModerationRule rule in rules)
                 {
-                    score += rule.ScoreMessage(message, messages);
+                    score += rule.ScoreMessage(
+                        message,
+                        messages);
                 }
 
+                // Automatic moderation
                 if (score >= 50)
                 {
                     message.Status = "Hidden";
@@ -181,6 +221,11 @@ namespace StreamGuide.Dao
                         "High moderation score",
                         DateTime.Now
                     ));
+
+                    // Persist moderation result
+                    streamGuardDao?.HideMessage(
+                        message.MessageID,
+                        "High moderation score");
                 }
                 else if (score >= 20)
                 {
@@ -194,6 +239,10 @@ namespace StreamGuide.Dao
                         DateTime.Now
                     ));
 
+                    // Persist escalation
+                    streamGuardDao?.EscalateToHumanMod(
+                        message.MessageID);
+
                     shouldNotify = true;
                 }
                 else
@@ -202,7 +251,7 @@ namespace StreamGuide.Dao
                 }
             }
 
-            // Wait until both notifications are completed.
+            // Send notifications outside the lock
             if (shouldNotify)
             {
                 escalationFanOut.NotifyAsync(message)
@@ -213,7 +262,6 @@ namespace StreamGuide.Dao
             return message;
         }
 
-     
         // Score Message
         public int ScoreMessage(int messageId)
         {
@@ -221,7 +269,6 @@ namespace StreamGuide.Dao
             {
                 ChatMessage message = FindMessage(messageId);
 
-                // Check whether the message belongs to a live stream
                 ValidateLiveStream(message.StreamID);
 
                 int totalScore = 0;
@@ -229,7 +276,8 @@ namespace StreamGuide.Dao
                 foreach (ModerationRule rule in rules)
                 {
                     totalScore += rule.ScoreMessage(
-                        message, messages);
+                        message,
+                        messages);
                 }
 
                 return totalScore;
@@ -243,6 +291,12 @@ namespace StreamGuide.Dao
             {
                 ChatMessage message = FindMessage(messageId);
 
+                // Persist in SQL Server
+                streamGuardDao?.HideMessage(
+                    messageId,
+                    reason);
+
+                // Update in-memory data
                 message.Status = "Hidden";
 
                 actions.Add(new ModerationAction(
@@ -264,6 +318,11 @@ namespace StreamGuide.Dao
             {
                 message = FindMessage(messageId);
 
+                // Persist in SQL Server
+                streamGuardDao?.EscalateToHumanMod(
+                    messageId);
+
+                // Update in-memory data
                 message.Status = "Escalated";
 
                 actions.Add(new ModerationAction(
@@ -275,20 +334,19 @@ namespace StreamGuide.Dao
                 ));
             }
 
+            // Notify outside the lock
             escalationFanOut.NotifyAsync(message)
                 .GetAwaiter()
                 .GetResult();
         }
 
         // Allow Message
-   
         public void AllowMessage(int messageId)
         {
             lock (serviceLock)
             {
                 ChatMessage message = FindMessage(messageId);
 
-                // Validate whether the stream is live
                 ValidateLiveStream(message.StreamID);
 
                 message.Status = "Visible";
@@ -303,13 +361,12 @@ namespace StreamGuide.Dao
             }
         }
 
-
-
         // Ban Viewer
         public void BanViewer(
-            int viewerId, int streamId, TimeSpan duration)
+            int viewerId,
+            int streamId,
+            TimeSpan duration)
         {
-            // Step 1: Validate duration first
             if (duration <= TimeSpan.Zero)
             {
                 throw new ArgumentException(
@@ -318,14 +375,15 @@ namespace StreamGuide.Dao
 
             lock (serviceLock)
             {
-                // Step 2: Validate stream
                 ValidateLiveStream(streamId);
 
-                // Step 3: Save ban through DAO if provided
+                // Save ban in SQL Server
                 streamGuardDao?.BanViewer(
-                    viewerId, streamId, duration);
+                    viewerId,
+                    streamId,
+                    duration);
 
-                // Step 4: Maintain in-memory ban
+                // Maintain in-memory ban
                 string banKey = $"{viewerId}_{streamId}";
 
                 bannedViewers[banKey] =
@@ -334,20 +392,24 @@ namespace StreamGuide.Dao
         }
 
         // Lift Ban
-
-
         public void LiftBan(int viewerId, int streamId)
         {
             lock (serviceLock)
             {
-                // Validate stream before lifting the ban
                 ValidateLiveStream(streamId);
 
+                // Remove ban from SQL Server
+                streamGuardDao?.LiftBan(
+                    viewerId,
+                    streamId);
+
+                // Remove in-memory ban
                 string banKey = $"{viewerId}_{streamId}";
 
                 bannedViewers.Remove(banKey);
             }
         }
+
         // Get All Messages
         public List<ChatMessage> GetAllMessages()
         {
