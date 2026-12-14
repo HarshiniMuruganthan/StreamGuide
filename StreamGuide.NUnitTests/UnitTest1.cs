@@ -340,7 +340,12 @@ namespace StreamGuide.NUnitTests
             var service = new StreamGuardServiceImpl(mockDao.Object);
 
             int viewerId = 1;
-            int streamId = 1;
+
+            // Create a live stream
+            var stream = service.StartStream(1, "Test Stream");
+
+            int streamId = stream.StreamID;
+
             TimeSpan duration = TimeSpan.FromMinutes(10);
 
             // Act
@@ -498,6 +503,12 @@ namespace StreamGuide.NUnitTests
             TestContext.WriteLine($"Maximum Latency: {maximumLatency:F2} ms");
             TestContext.WriteLine($"Messages Below 1 Second: {latencies.Count(x => x < 1000)}");
             TestContext.WriteLine($"Messages Above 1 Second: {latencies.Count(x => x >= 1000)}");
+            Assert.That(
+                latencies.Count,
+                Is.GreaterThanOrEqualTo(
+                    streamCount * 5 * testDurationSeconds * 0.7),
+                "The simulated load was lower than expected.");
+
         }
 
 
@@ -841,6 +852,123 @@ namespace StreamGuide.NUnitTests
             Assert.That(actions.Count, Is.EqualTo(2));
             Assert.That(actions[0].ActionType, Is.EqualTo("Hide"));
             Assert.That(actions[1].ActionType, Is.EqualTo("Hide"));
+        }
+
+
+        // Additional StreamNotLiveException tests
+
+        [Test]
+        public void ScoreMessage_OnEndedStream_ShouldThrowException()
+        {
+            var service = new StreamGuardServiceImpl();
+            var stream = service.StartStream(1, "Score Test");
+            var message = service.PostMessage(
+                stream.StreamID, 101, "Hello");
+
+            service.EndStream(stream.StreamID);
+
+            Assert.Throws<StreamNotLiveException>(() =>
+                service.ScoreMessage(message.MessageID));
+        }
+
+        [Test]
+        public void ScoreMessage_OnLiveStream_ShouldNotThrowException()
+        {
+            var service = new StreamGuardServiceImpl();
+            var stream = service.StartStream(1, "Score Test");
+            var message = service.PostMessage(
+                stream.StreamID, 101, "Hello");
+
+            Assert.DoesNotThrow(() =>
+                service.ScoreMessage(message.MessageID));
+        }
+
+        [Test]
+        public void AllowMessage_OnEndedStream_ShouldThrowException()
+        {
+            var service = new StreamGuardServiceImpl();
+            var stream = service.StartStream(1, "Allow Test");
+            var message = service.PostMessage(
+                stream.StreamID, 101, "Hello");
+
+            service.EndStream(stream.StreamID);
+
+            Assert.Throws<StreamNotLiveException>(() =>
+                service.AllowMessage(message.MessageID));
+        }
+
+        [Test]
+        public void AllowMessage_OnLiveStream_ShouldNotThrowException()
+        {
+            var service = new StreamGuardServiceImpl();
+            var stream = service.StartStream(1, "Allow Test");
+            var message = service.PostMessage(
+                stream.StreamID, 101, "Hello");
+
+            Assert.DoesNotThrow(() =>
+                service.AllowMessage(message.MessageID));
+        }
+
+        [Test]
+        public void BanViewer_OnEndedStream_ShouldThrowException()
+        {
+            var service = new StreamGuardServiceImpl();
+            var stream = service.StartStream(1, "Ban Test");
+
+            service.EndStream(stream.StreamID);
+
+            Assert.Throws<StreamNotLiveException>(() =>
+                service.BanViewer(
+                    101,
+                    stream.StreamID,
+                    TimeSpan.FromMinutes(5)));
+        }
+
+        [Test]
+        public void BanViewer_OnLiveStream_ShouldNotThrowException()
+        {
+            var service = new StreamGuardServiceImpl();
+            var stream = service.StartStream(1, "Ban Test");
+
+            Assert.DoesNotThrow(() =>
+                service.BanViewer(
+                    101,
+                    stream.StreamID,
+                    TimeSpan.FromMinutes(5)));
+        }
+
+        [Test]
+        public void LiftBan_OnEndedStream_ShouldThrowException()
+        {
+            var service = new StreamGuardServiceImpl();
+            var stream = service.StartStream(1, "Lift Ban Test");
+
+            service.EndStream(stream.StreamID);
+
+            Assert.Throws<StreamNotLiveException>(() =>
+                service.LiftBan(101, stream.StreamID));
+        }
+
+        [Test]
+        public void LiftBan_OnLiveStream_ShouldNotThrowException()
+        {
+            var service = new StreamGuardServiceImpl();
+            var stream = service.StartStream(1, "Lift Ban Test");
+
+            Assert.DoesNotThrow(() =>
+                service.LiftBan(101, stream.StreamID));
+        }
+
+        [Test]
+        public void EndStream_AlreadyEnded_ShouldThrowException()
+        {
+            var service = new StreamGuardServiceImpl();
+            var stream = service.StartStream(1, "End Stream Test");
+
+            service.EndStream(stream.StreamID);
+
+            Assert.Throws<StreamNotLiveException>(() =>
+                service.EndStream(stream.StreamID));
         }
 
 

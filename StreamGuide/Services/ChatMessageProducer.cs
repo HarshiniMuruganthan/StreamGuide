@@ -22,33 +22,78 @@ namespace StreamGuide.Services
             int viewerId,
             CancellationToken cancellationToken)
         {
-            Random random = new Random();
-
             while (!cancellationToken.IsCancellationRequested)
             {
-                string content = random.Next(1, 10) == 1
-                    ? "This message contains badword"
-                    : "Hello from stream " + streamId;
+                // Select a random viewer from a pool of 20
+                int randomViewerId =
+                    viewerId + Random.Shared.Next(0, 20);
 
-                int messageId =
-                    Interlocked.Increment(ref messageCounter);
+                // Generate normal or inappropriate messages
+                string content;
 
-                ChatMessage message = new ChatMessage(
-                    messageId,
+                if (Random.Shared.Next(1, 10) == 1)
+                {
+                    content = "This message contains badword";
+                }
+                else
+                {
+                    content = "Hello from stream " + streamId;
+                }
+
+                // Generate a message
+                await CreateMessage(
                     streamId,
-                    viewerId,
+                    randomViewerId,
                     content,
-                    DateTime.Now,
-                    "Visible"
+                    cancellationToken
                 );
 
-                await writer.WriteAsync(message, cancellationToken);
+                // Occasionally generate a spam burst
+                if (Random.Shared.Next(1, 11) == 1)
+                {
+                    int burstCount = Random.Shared.Next(3, 6);
 
+                    for (int i = 0; i < burstCount; i++)
+                    {
+                        await CreateMessage(
+                            streamId,
+                            randomViewerId,
+                            "SPAM! Repeated promotional message",
+                            cancellationToken
+                        );
+                    }
+                }
+
+                // Random delay between normal messages
                 await Task.Delay(
-                    random.Next(100, 201),
+                    Random.Shared.Next(100, 201),
                     cancellationToken
                 );
             }
+        }
+
+        private async Task CreateMessage(
+            int streamId,
+            int viewerId,
+            string content,
+            CancellationToken cancellationToken)
+        {
+            int messageId =
+                Interlocked.Increment(ref messageCounter);
+
+            ChatMessage message = new ChatMessage(
+                messageId,
+                streamId,
+                viewerId,
+                content,
+                DateTime.Now,
+                "Visible"
+            );
+
+            await writer.WriteAsync(
+                message,
+                cancellationToken
+            );
         }
     }
 }

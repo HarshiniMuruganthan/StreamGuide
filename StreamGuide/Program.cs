@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
+
 using StreamGuide.Dao;
 using StreamGuide.Entity;
 using StreamGuide.Services;
@@ -15,50 +16,91 @@ using StreamGuide.Main;
 
 class Program
 {
+    private static readonly object consoleLock = new object();
+
     static async Task Main(string[] args)
     {
+        Console.Title = "StreamGuard - Real-Time Moderation System";
+
+        PrintBanner();
+
+        // STEP 1: DATABASE CONNECTION
+        PrintSection("DATABASE CONNECTION");
+
+        bool databaseConnected = false;
+
         try
         {
             using var connection = DBConnection.GetConnection();
+
             connection.Open();
 
-            Console.WriteLine("SQL Server Connected Successfully!");
-            Console.WriteLine("Database: " + connection.Database);
+            databaseConnected = true;
+
+            PrintStatus(
+                "SUCCESS",
+                "SQL Server connection established.");
+
+            PrintInfo("Database", connection.Database);
         }
         catch (Exception ex)
         {
-            Console.WriteLine("Database Connection Failed!");
-            Console.WriteLine(ex.Message);
+            PrintStatus(
+                "WARNING",
+                "Database connection could not be established.");
+
+            PrintInfo("Reason", ex.Message);
+            PrintInfo("Action", "Check appsettings.json and SQL Server.");
         }
 
+        // STEP 2: INITIALIZE MODERATION SERVICE
         StreamGuardServiceImpl service =
             new StreamGuardServiceImpl();
 
-        ConcurrentBag<double> latencies =
-            new ConcurrentBag<double>();
+        PrintSection("PIPELINE CONFIGURATION");
 
         const int streamCount = 50;
         const int workerCount = 10;
         const int testDurationSeconds = 5;
 
-        Console.WriteLine(
-            "==========  PERFORMANCE TEST ==========\n");
+        PrintInfo("Simulated live streams", streamCount.ToString());
+        PrintInfo("Consumer workers", workerCount.ToString());
+        PrintInfo("Bounded channel capacity", "1000");
+        PrintInfo("Simulation duration", testDurationSeconds + " seconds");
 
-        // Create 50 live streams
+        // STEP 3: CREATE LIVE STREAMS
+        PrintSection("STREAM INITIALIZATION");
+
         var streams = Enumerable.Range(1, streamCount)
             .Select(i => service.StartStream(i, "Stream " + i))
             .ToList();
 
-        Console.WriteLine("Live Streams Created: " + streams.Count);
+        PrintStatus(
+            "SUCCESS",
+            streams.Count + " live streams initialized.");
 
-        // Create bounded channel
+        // STEP 4: CREATE BOUNDED CHANNEL
         Channel<ChatMessage> channel =
-            Channel.CreateBounded<ChatMessage>(1000);
+            Channel.CreateBounded<ChatMessage>(
+                new BoundedChannelOptions(1000)
+                {
+                    FullMode = BoundedChannelFullMode.Wait,
+                    SingleReader = false,
+                    SingleWriter = false
+                });
 
         using CancellationTokenSource cts =
             new CancellationTokenSource();
 
-        // Create producers
+        ConcurrentBag<double> latencies =
+            new ConcurrentBag<double>();
+
+        int processedMessages = 0;
+        int rejectedMessages = 0;
+
+        // STEP 5: START PRODUCERS
+        PrintSection("SIMULATED CHAT PRODUCERS");
+
         var producerTasks = streams.Select(stream =>
         {
             ChatMessageProducer producer =
@@ -66,12 +108,18 @@ class Program
 
             return producer.ProduceAsync(
                 stream.StreamID,
-                1000 + stream.StreamID,
+                10000 + (stream.StreamID * 100),
                 cts.Token
             );
         }).ToList();
 
-        // Create consumer workers
+        PrintStatus(
+            "RUNNING",
+            producerTasks.Count + " chat producers started.");
+
+        // STEP 6: START CONSUMER WORKERS
+        PrintSection("MODERATION WORKER POOL");
+
         var consumerTasks = Enumerable.Range(0, workerCount)
             .Select(async worker =>
             {
@@ -91,18 +139,37 @@ class Program
                             .TotalMilliseconds;
 
                         latencies.Add(latency);
+
+                        Interlocked.Increment(
+                            ref processedMessages);
                     }
                     catch (ViewerBannedException)
                     {
+                        Interlocked.Increment(
+                            ref rejectedMessages);
                     }
                     catch (StreamNotLiveException)
                     {
+                        Interlocked.Increment(
+                            ref rejectedMessages);
+                    }
+                    catch (Exception)
+                    {
+                        Interlocked.Increment(
+                            ref rejectedMessages);
                     }
                 }
             }).ToList();
 
-        Console.WriteLine("Consumer Workers: " + workerCount);
-        Console.WriteLine("Starting bounded-channel processing...\n");
+        PrintStatus(
+            "RUNNING",
+            workerCount + " moderation consumers started.");
+
+        // STEP 7: PERFORMANCE SIMULATION
+        PrintSection("PERFORMANCE TEST");
+
+        Console.WriteLine(
+            "Processing simulated chat messages...");
 
         Stopwatch totalTimer = Stopwatch.StartNew();
 
@@ -118,217 +185,495 @@ class Program
         }
         catch (OperationCanceledException)
         {
-            // Expected cancellation
+            // Expected producer cancellation
         }
 
+        // Complete channel and process remaining messages
         channel.Writer.TryComplete();
 
-        // Process remaining messages
         await Task.WhenAll(consumerTasks);
 
         totalTimer.Stop();
 
-        // Calculate performance results
+        // STEP 8: PERFORMANCE RESULTS
         double averageLatency =
-            latencies.Count > 0 ? latencies.Average() : 0;
+            latencies.Count > 0
+                ? latencies.Average()
+                : 0;
 
         double maximumLatency =
-            latencies.Count > 0 ? latencies.Max() : 0;
+            latencies.Count > 0
+                ? latencies.Max()
+                : 0;
 
         double messagesPerSecond =
-            latencies.Count / totalTimer.Elapsed.TotalSeconds;
+            totalTimer.Elapsed.TotalSeconds > 0
+                ? latencies.Count / totalTimer.Elapsed.TotalSeconds
+                : 0;
 
-        Console.WriteLine("\n========== TEST RESULTS ==========");
+        int belowOneSecond =
+            latencies.Count(x => x < 1000);
 
-        Console.WriteLine("Total Streams: " + streamCount);
-        Console.WriteLine("Consumer Workers: " + workerCount);
-        Console.WriteLine("Total Messages: " + latencies.Count);
+        int aboveOneSecond =
+            latencies.Count(x => x >= 1000);
 
-        Console.WriteLine(
-            "Messages Per Second: " +
-            messagesPerSecond.ToString("F2"));
+        bool latencyPassed =
+            latencies.Count > 0 && aboveOneSecond == 0;
 
-        Console.WriteLine(
-            "Average End-to-End Latency: " +
+        PrintSection("PERFORMANCE TEST RESULTS");
+
+        PrintInfo("Total live streams", streamCount.ToString());
+        PrintInfo("Consumer workers", workerCount.ToString());
+        PrintInfo("Successfully moderated", processedMessages.ToString());
+        PrintInfo("Rejected messages", rejectedMessages.ToString());
+        PrintInfo("Total moderation decisions", latencies.Count.ToString());
+
+        PrintDivider();
+
+        PrintInfo(
+            "Throughput",
+            messagesPerSecond.ToString("F2") + " messages/second");
+
+        PrintInfo(
+            "Average latency",
             averageLatency.ToString("F2") + " ms");
 
-        Console.WriteLine(
-            "Maximum End-to-End Latency: " +
+        PrintInfo(
+            "Maximum latency",
             maximumLatency.ToString("F2") + " ms");
 
-        Console.WriteLine(
-            "Messages Below 1 Second: " +
-            latencies.Count(x => x < 1000));
+        PrintInfo(
+            "Decisions below 1 second",
+            belowOneSecond.ToString());
 
-        Console.WriteLine(
-            "Messages Above 1 Second: " +
-            latencies.Count(x => x >= 1000));
+        PrintInfo(
+            "Decisions at or above 1 second",
+            aboveOneSecond.ToString());
 
-        Console.WriteLine(
-            "\n========== FULL PIPELINE TEST COMPLETED ==========");
+        PrintDivider();
 
-        // REPEAT OFFENDER SWEEP TEST
-        Console.WriteLine(
-            "\n========== REPEAT OFFENDER SWEEP TEST ==========");
+        if (latencyPassed)
+        {
+            PrintStatus(
+                "PASSED",
+                "All measured moderation decisions were below 1 second.");
+        }
+        else
+        {
+            PrintStatus(
+                "FAILED",
+                "The latency acceptance criterion was not satisfied.");
+        }
 
-        Viewer viewer = new Viewer(
-            200, "TestViewer", "test@gmail.com");
-
-        service.AddViewer(viewer);
-
-        service.PostMessage(
-            streams[0].StreamID,
-            viewer.ViewerID,
-            "This contains badword");
-
-        service.PostMessage(
-            streams[0].StreamID,
-            viewer.ViewerID,
-            "This contains badword again");
-
-        RepeatOffenderSweep sweep =
-            new RepeatOffenderSweep(service);
-
-        using CancellationTokenSource sweepCts =
-            new CancellationTokenSource();
-
-        Task sweepTask = sweep.RunAsync(
-            1,
-            sweepCts.Token,
-            TimeSpan.FromSeconds(2)
-        );
-
-        await Task.Delay(3000);
-
-        sweepCts.Cancel();
+        // STEP 9: REPEAT OFFENDER SWEEP TEST
+        PrintSection("REPEAT-OFFENDER SWEEP TEST");
 
         try
         {
-            await sweepTask;
+            Viewer viewer = new Viewer(
+                200,
+                "TestViewer",
+                "test@gmail.com");
+
+            service.AddViewer(viewer);
+
+            service.PostMessage(
+                streams[0].StreamID,
+                viewer.ViewerID,
+                "This contains badword");
+
+            service.PostMessage(
+                streams[0].StreamID,
+                viewer.ViewerID,
+                "This contains badword again");
+
+            RepeatOffenderSweep sweep =
+                new RepeatOffenderSweep(service);
+
+            using CancellationTokenSource sweepCts =
+                new CancellationTokenSource();
+
+            Task sweepTask = sweep.RunAsync(
+                1,
+                sweepCts.Token,
+                TimeSpan.FromSeconds(2));
+
+            await Task.Delay(3000);
+
+            sweepCts.Cancel();
+
+            try
+            {
+                await sweepTask;
+            }
+            catch (OperationCanceledException)
+            {
+                // Expected cancellation
+            }
+
+            PrintStatus(
+                "SUCCESS",
+                "Repeat-offender sweep test completed.");
         }
-        catch (OperationCanceledException)
+        catch (Exception ex)
         {
-            // Expected cancellation
+            PrintStatus("ERROR", ex.Message);
         }
 
-        Console.WriteLine("Repeat offender sweep test completed.");
+        // STEP 10: ESCALATION FAN-OUT TEST
+        // STEP 10: ESCALATION FAN-OUT
+        PrintSection("ESCALATION FAN-OUT");
 
-        // ESCALATION FAN-OUT TEST
-        Console.WriteLine(
-            "\n========== ESCALATION FAN-OUT TEST ==========");
-
-        ChatMessage testMessage = new ChatMessage
+        try
         {
-            MessageID = 999,
-            StreamID = streams[0].StreamID,
-            ViewerID = 500,
-            Content = "Test escalation message",
-            PostedAt = DateTime.Now,
-            Status = "Escalated"
-        };
+            // Get the fan-out instance used by the moderation service
+            EscalationFanOut fanOut =
+                service.GetEscalationFanOut();
 
-        EscalationFanOut fanOut = new EscalationFanOut();
+            Console.WriteLine();
+            Console.WriteLine("MODERATOR REVIEW QUEUE");
+            PrintDivider();
 
-        await fanOut.NotifyAsync(testMessage);
+            fanOut.DisplayModeratorQueue();
 
-        Console.WriteLine("\nModerator Queue:");
-        fanOut.DisplayModeratorQueue();
+            Console.WriteLine();
+            Console.WriteLine("STREAMER NOTIFICATIONS");
+            PrintDivider();
 
-        Console.WriteLine("\nStreamer Events:");
-        fanOut.DisplayStreamerEvents();
+            fanOut.DisplayStreamerEvents();
 
-        Console.WriteLine("\nEscalation Fan-Out Test Completed!");
+            PrintStatus(
+                "SUCCESS",
+                "Escalation fan-out results displayed.");
+        }
+        catch (Exception ex)
+        {
+            PrintStatus("ERROR", ex.Message);
+        }
 
-        // DATABASE TEST
-        StreamGuide.Tests.DatabaseServiceTest.Run();
+        // STEP 11: DATABASE TEST
+        PrintSection("DATABASE SERVICE TEST");
 
-        // SPRINT 4 MAIN MENU
+        if (databaseConnected)
+        {
+            try
+            {
+                StreamGuide.Tests.DatabaseServiceTest.Run();
+
+                PrintStatus(
+                    "SUCCESS",
+                    "Database service test executed.");
+            }
+            catch (Exception ex)
+            {
+                PrintStatus(
+                    "ERROR",
+                    "Database test failed: " + ex.Message);
+            }
+        }
+        else
+        {
+            PrintStatus(
+                "SKIPPED",
+                "Database service test skipped because connection failed.");
+        }
+
+        // STEP 12: MAIN APPLICATION MENU
+        await RunMainMenuAsync(service);
+    }
+
+    // MAIN MENU
+    private static async Task RunMainMenuAsync(
+        StreamGuardServiceImpl service)
+    {
         while (true)
         {
-            Console.WriteLine(
-                "\n========== STREAMGUARD MAIN MENU ==========");
+            PrintBanner();
 
-            Console.WriteLine("1. View Live Dashboard");
-            Console.WriteLine("2. Resolve Escalated Message");
-            Console.WriteLine("3. Verify Viewer Ban");
-            Console.WriteLine("4. Exit");
-            Console.WriteLine(" 5.Lift Viewer Ban");
-            Console.Write("Enter choice: ");
+            PrintSection("MAIN MENU");
+
+            Console.WriteLine("  [1]  Live Moderation Dashboard");
+            Console.WriteLine("  [2]  Resolve Escalated Messages");
+            Console.WriteLine("  [3]  Verify Viewer Ban");
+            Console.WriteLine("  [4]  Lift Viewer Ban");
+            Console.WriteLine("  [5]  Exit Application");
+
+            PrintDivider();
+
+            Console.Write("  Select an option: ");
 
             string? choice = Console.ReadLine();
 
-
-            switch (choice)
+            try
             {
-                case "1":
-                    MainModule.ShowDashboard(service);
-                    break;
+                switch (choice)
+                {
+                    case "1":
 
-                case "2":
-                    MainModule.ResolveEscalatedMessage(service);
-                    break;
-
-                case "3":
-                    {
-                        StreamGuardDatabaseService verifyService =
-                            new StreamGuardDatabaseService();
-
-                        Console.Write("Enter database Stream ID: ");
-                        int verifyStreamId =
-                            Convert.ToInt32(Console.ReadLine());
-
-                        Console.Write("Enter database Viewer ID: ");
-                        int verifyViewerId =
-                            Convert.ToInt32(Console.ReadLine());
-
-                        bool isBanned = verifyService.IsViewerBanned(
-                            verifyViewerId, verifyStreamId);
-
-                        if (isBanned)
+                        using (CancellationTokenSource dashboardCts =
+                            new CancellationTokenSource())
                         {
+                            Task dashboardTask =
+                                MainModule.RunLiveDashboardAsync(
+                                    service,
+                                    dashboardCts.Token);
+
                             Console.WriteLine(
-                                "TEST PASSED: Viewer is currently banned.");
-                        }
-                        else
-                        {
-                            Console.WriteLine(
-                                "Viewer is not currently banned.");
+                                "Press any key to stop the dashboard.");
+
+                            Console.ReadKey(true);
+
+                            dashboardCts.Cancel();
+
+                            try
+                            {
+                                await dashboardTask;
+                            }
+                            catch (OperationCanceledException)
+                            {
+                                PrintStatus(
+                                    "STOPPED",
+                                    "Live dashboard closed.");
+                            }
                         }
 
                         break;
-                    }
 
-                case "4":
-                    Console.WriteLine("StreamGuard application closed.");
-                    return;
+                    case "2":
 
-                case "5":
-                    {
-                        StreamGuardDatabaseService liftBanService =
-                            new StreamGuardDatabaseService();
+                        MainModule.ResolveEscalatedMessage(service);
 
-                        Console.Write("Enter database Viewer ID: ");
-                        int liftViewerId =
-                            Convert.ToInt32(Console.ReadLine());
-
-                        Console.Write("Enter database Stream ID: ");
-                        int liftStreamId =
-                            Convert.ToInt32(Console.ReadLine());
-
-                        liftBanService.LiftBan(
-                            liftViewerId, liftStreamId);
-
-                        Console.WriteLine(
-                            "Viewer ban lifted successfully.");
+                        Pause();
 
                         break;
-                    }
 
-                default:
-                    Console.WriteLine("Invalid choice.");
-                    break;
+                    case "3":
+
+                        VerifyViewerBan();
+
+                        Pause();
+
+                        break;
+
+                    case "4":
+
+                        LiftViewerBan();
+
+                        Pause();
+
+                        break;
+
+                    case "5":
+
+                        PrintStatus(
+                            "CLOSED",
+                            "StreamGuard application terminated.");
+
+                        return;
+
+                    default:
+
+                        PrintStatus(
+                            "INVALID",
+                            "Please select a valid menu option.");
+
+                        Pause();
+
+                        break;
+                }
             }
+            catch (StreamNotLiveException ex)
+            {
+                PrintStatus(
+                    "STREAM ERROR",
+                    ex.Message);
 
+                Pause();
+            }
+            catch (ViewerBannedException ex)
+            {
+                PrintStatus(
+                    "VIEWER ERROR",
+                    ex.Message);
+
+                Pause();
+            }
+            catch (Exception ex)
+            {
+                PrintStatus(
+                    "APPLICATION ERROR",
+                    ex.Message);
+
+                Pause();
+            }
         }
+    }
+
+    // VERIFY VIEWER BAN
+    private static void VerifyViewerBan()
+    {
+        PrintSection("VIEWER BAN VERIFICATION");
+
+        Console.Write("Enter Viewer ID: ");
+
+        if (!int.TryParse(Console.ReadLine(), out int viewerId) ||
+            viewerId <= 0)
+        {
+            PrintStatus("INVALID", "Invalid Viewer ID.");
+            return;
+        }
+
+        Console.Write("Enter Stream ID: ");
+
+        if (!int.TryParse(Console.ReadLine(), out int streamId) ||
+            streamId <= 0)
+        {
+            PrintStatus("INVALID", "Invalid Stream ID.");
+            return;
+        }
+
+        StreamGuardDatabaseService databaseService =
+            new StreamGuardDatabaseService();
+
+        bool isBanned =
+            databaseService.IsViewerBanned(viewerId, streamId);
+
+        if (isBanned)
+        {
+            PrintStatus(
+                "BANNED",
+                "Viewer is currently banned from this stream.");
+        }
+        else
+        {
+            PrintStatus(
+                "CLEAR",
+                "Viewer is not currently banned.");
+        }
+    }
+
+    // LIFT VIEWER BAN
+    private static void LiftViewerBan()
+    {
+        PrintSection("LIFT VIEWER BAN");
+
+        Console.Write("Enter Viewer ID: ");
+
+        if (!int.TryParse(Console.ReadLine(), out int viewerId) ||
+            viewerId <= 0)
+        {
+            PrintStatus("INVALID", "Invalid Viewer ID.");
+            return;
+        }
+
+        Console.Write("Enter Stream ID: ");
+
+        if (!int.TryParse(Console.ReadLine(), out int streamId) ||
+            streamId <= 0)
+        {
+            PrintStatus("INVALID", "Invalid Stream ID.");
+            return;
+        }
+
+        StreamGuardDatabaseService databaseService =
+            new StreamGuardDatabaseService();
+
+        databaseService.LiftBan(viewerId, streamId);
+
+        PrintStatus(
+            "SUCCESS",
+            "Viewer ban lifted successfully in SQL Server.");
+    }
+
+    // PROFESSIONAL APPLICATION BANNER
+    private static void PrintBanner()
+    {
+        Console.Clear();
+
+        Console.ForegroundColor = ConsoleColor.Cyan;
+
+        Console.WriteLine();
+        Console.WriteLine(
+            "==============================================================");
+
+        Console.WriteLine(
+            "                 STREAMGUARD");
+
+        Console.WriteLine(
+            "          REAL-TIME CHAT MODERATION SYSTEM");
+
+        Console.WriteLine(
+            "==============================================================");
+
+        Console.ResetColor();
+
+        Console.WriteLine(
+            "  Intelligent Moderation | Live Monitoring | Stream Analytics");
+
+        Console.WriteLine();
+    }
+
+    // SECTION HEADER
+    private static void PrintSection(string title)
+    {
+        Console.WriteLine();
+
+        Console.ForegroundColor = ConsoleColor.Cyan;
+
+        Console.WriteLine(
+            "--------------------------------------------------------------");
+
+        Console.WriteLine("  " + title.ToUpper());
+
+        Console.WriteLine(
+            "--------------------------------------------------------------");
+
+        Console.ResetColor();
+    }
+
+    // STATUS MESSAGE
+    private static void PrintStatus(
+        string status,
+        string message)
+    {
+        Console.Write("  [");
+
+        Console.ForegroundColor =
+            status == "SUCCESS" || status == "PASSED" ||
+            status == "RUNNING" || status == "CLEAR"
+                ? ConsoleColor.Green
+                : status == "WARNING" || status == "SKIPPED"
+                    ? ConsoleColor.Yellow
+                    : ConsoleColor.Red;
+
+        Console.Write(status);
+
+        Console.ResetColor();
+
+        Console.WriteLine("] " + message);
+    }
+
+    // ALIGNED INFORMATION
+    private static void PrintInfo(
+        string label,
+        string value)
+    {
+        Console.WriteLine(
+            $"  {label,-38}: {value}");
+    }
+
+    // DIVIDER
+    private static void PrintDivider()
+    {
+        Console.WriteLine(
+            "  ----------------------------------------------------------");
+    }
+
+    // PAUSE BEFORE RETURNING TO MENU
+    private static void Pause()
+    {
+        Console.WriteLine();
+        Console.Write("Press Enter to return to the main menu...");
+        Console.ReadLine();
     }
 }

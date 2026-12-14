@@ -1,0 +1,310 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="e8cb7897-46e6-46ee-886c-e351ad716d6e" name="hp@HARSHU 2026-12-14 09:32:37" runUser="HARSHU\hp" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-14T09:32:37.2596162+05:30" queuing="2026-12-14T09:32:37.2596172+05:30" start="2026-12-14T09:32:34.5529775+05:30" finish="2026-12-14T09:32:42.8284190+05:30" />
+  <TestSettings name="default" id="55795639-a993-4cd2-9792-5a43cf12b8b9">
+    <Deployment runDeploymentRoot="hp_HARSHU_2026-12-14_09_32_37" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="2b7451f5-e776-4ed9-a8d1-ef5da10d495a" testId="09d0de50-6ab0-2954-9ae5-1d53df5803fd" testName="ScoreMessage_OnEndedStream_ShouldThrowException" computerName="HARSHU" duration="00:00:00.0007670" startTime="2026-12-14T09:32:42.5582878+05:30" endTime="2026-12-14T09:32:42.5590544+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2b7451f5-e776-4ed9-a8d1-ef5da10d495a" />
+    <UnitTestResult executionId="5dcd5647-0ab6-4105-912c-368faf7f7fdc" testId="9f7abba6-9c04-cddd-b07f-d642b17ef92b" testName="AllowMessage_ShouldThrowExceptionForInvalidMessageId" computerName="HARSHU" duration="00:00:00.0008780" startTime="2026-12-14T09:32:37.0945978+05:30" endTime="2026-12-14T09:32:37.0954750+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5dcd5647-0ab6-4105-912c-368faf7f7fdc" />
+    <UnitTestResult executionId="51bb4920-9b07-4028-9ff8-1b7dd81db5ee" testId="4df1ea4e-463a-139c-04d2-21e5180fe1b6" testName="BanViewer_ShouldRejectInvalidDuration(0)" computerName="HARSHU" duration="00:00:00.0004300" startTime="2026-12-14T09:32:37.1934046+05:30" endTime="2026-12-14T09:32:37.1938344+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="51bb4920-9b07-4028-9ff8-1b7dd81db5ee" />
+    <UnitTestResult executionId="c77708d0-e442-4316-99d2-f8b92b177c35" testId="c9b321d6-f92b-ac79-7b36-1bc048bff7ed" testName="BanViewer_OnEndedStream_ShouldThrowException" computerName="HARSHU" duration="00:00:00.0008450" startTime="2026-12-14T09:32:37.0954925+05:30" endTime="2026-12-14T09:32:37.0963364+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c77708d0-e442-4316-99d2-f8b92b177c35" />
+    <UnitTestResult executionId="7d202e24-d86f-4aaf-b21f-d2a2a4b6f132" testId="9e30ec24-c01a-fb2b-267a-17c8c9bb6004" testName="PostMessage_ShouldThrowExceptionForInvalidStream" computerName="HARSHU" duration="00:00:00.0005260" startTime="2026-12-14T09:32:42.5577413+05:30" endTime="2026-12-14T09:32:42.5582671+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7d202e24-d86f-4aaf-b21f-d2a2a4b6f132" />
+    <UnitTestResult executionId="11b087c4-0dc5-4b25-bc50-bbb5d94acbeb" testId="3bc04458-7cad-cfbb-d755-a6bd89ca0d8b" testName="TC07_GetActionCountByType_ShouldReturnCorrectCounts" computerName="HARSHU" duration="00:00:00.0009580" startTime="2026-12-14T09:32:42.5763063+05:30" endTime="2026-12-14T09:32:42.5772639+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="11b087c4-0dc5-4b25-bc50-bbb5d94acbeb" />
+    <UnitTestResult executionId="e0acdcc9-1543-4bde-9b67-6903b14e925b" testId="bce13071-7c64-c480-a40e-b5bb61724d27" testName="EndStream_AlreadyEnded_ShouldThrowException" computerName="HARSHU" duration="00:00:00.0003940" startTime="2026-12-14T09:32:37.1942666+05:30" endTime="2026-12-14T09:32:37.1946600+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e0acdcc9-1543-4bde-9b67-6903b14e925b" />
+    <UnitTestResult executionId="dff3d1a2-d61a-4337-a31a-5f7f72c38845" testId="c5c18bd6-1afc-6dce-2733-e0fd7330f5ef" testName="BanViewer_OnLiveStream_ShouldNotThrowException" computerName="HARSHU" duration="00:00:00.0016170" startTime="2026-12-14T09:32:37.0963617+05:30" endTime="2026-12-14T09:32:37.0979780+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dff3d1a2-d61a-4337-a31a-5f7f72c38845" />
+    <UnitTestResult executionId="29500edf-aa42-41ad-93cd-68646c2dbd51" testId="c1baea04-464c-74d6-5518-9ba3def1186b" testName="ScoreMessage_ShouldReturnCorrectScore" computerName="HARSHU" duration="00:00:00.0004170" startTime="2026-12-14T09:32:42.5596181+05:30" endTime="2026-12-14T09:32:42.5600350+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29500edf-aa42-41ad-93cd-68646c2dbd51" />
+    <UnitTestResult executionId="6e1b8ab7-3c63-4e44-9072-2a26ba679451" testId="c9c7413d-a54b-b935-8fe8-f39b0a296e69" testName="StartStream_ShouldCreateNewStream" computerName="HARSHU" duration="00:00:00.0112480" startTime="2026-12-14T09:32:42.5608066+05:30" endTime="2026-12-14T09:32:42.5720539+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e1b8ab7-3c63-4e44-9072-2a26ba679451" />
+    <UnitTestResult executionId="353c3d6a-3e12-4aba-a00b-aaf013ccf5c0" testId="abe04d9f-7025-0df1-5440-360b469ba321" testName="BanViewer_ShouldRejectInvalidDuration(-10)" computerName="HARSHU" duration="00:00:00.0000260" startTime="2026-12-14T09:32:37.1942096+05:30" endTime="2026-12-14T09:32:37.1942361+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="353c3d6a-3e12-4aba-a00b-aaf013ccf5c0" />
+    <UnitTestResult executionId="f0f2c735-709b-4ca1-ae39-2b71aad4258d" testId="c75ecaf3-713d-f27a-c3eb-80715c291c83" testName="TC07_GetRepeatOffenders_ShouldIdentifyRepeatedViewers" computerName="HARSHU" duration="00:00:00.0049030" startTime="2026-12-14T09:32:42.5773435+05:30" endTime="2026-12-14T09:32:42.5822462+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0f2c735-709b-4ca1-ae39-2b71aad4258d" />
+    <UnitTestResult executionId="94c7dba0-a227-4633-aac2-d1dfd4b28cb5" testId="f059dbdc-26a5-6667-e234-8676c103fbc8" testName="EndStream_ShouldThrowExceptionForInvalidStream" computerName="HARSHU" duration="00:00:00.0009520" startTime="2026-12-14T09:32:37.5204006+05:30" endTime="2026-12-14T09:32:37.5213518+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="94c7dba0-a227-4633-aac2-d1dfd4b28cb5" />
+    <UnitTestResult executionId="a1a46063-2271-41db-8020-01960bd37de1" testId="9560a1fb-9861-816e-240d-201590f185be" testName="AllowMessage_OnEndedStream_ShouldThrowException" computerName="HARSHU" duration="00:00:00.0190140" startTime="2026-12-14T09:32:37.0720753+05:30" endTime="2026-12-14T09:32:37.0910890+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a1a46063-2271-41db-8020-01960bd37de1" />
+    <UnitTestResult executionId="b74f7eff-43b7-4479-bef4-c44c51f1e672" testId="01632e02-da0b-5cec-e52c-e5494062c3f5" testName="EscalationFanOut_ShouldNotifyBothDestinations" computerName="HARSHU" duration="00:00:00.0190710" startTime="2026-12-14T09:32:37.0346655+05:30" endTime="2026-12-14T09:32:37.0535582+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b74f7eff-43b7-4479-bef4-c44c51f1e672" />
+    <UnitTestResult executionId="fe176a9b-b85a-478d-8d4a-e7c22da8fda2" testId="f90b6cfc-e4c9-930c-6713-7393b62f571d" testName="EscalateToHumanMod_ShouldChangeStatusToEscalated" computerName="HARSHU" duration="00:00:00.0010640" startTime="2026-12-14T09:32:37.5213850+05:30" endTime="2026-12-14T09:32:37.5224493+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe176a9b-b85a-478d-8d4a-e7c22da8fda2" />
+    <UnitTestResult executionId="3dd248b2-ea3f-47a3-85e9-f87d8bb35905" testId="a46d25b3-24f3-9b18-f54b-73796181e36b" testName="TC07_GetUnhealthiestStreams_ShouldReturnHighestModerationActivity" computerName="HARSHU" duration="00:00:00.0023149" startTime="2026-12-14T09:32:42.5822973+05:30" endTime="2026-12-14T09:32:42.5846124+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3dd248b2-ea3f-47a3-85e9-f87d8bb35905" />
+    <UnitTestResult executionId="a2c01faa-02c9-4a9e-8ad5-f96fe80ca2e1" testId="e645c600-677e-8026-5259-f6a6fbc0ecc1" testName="BanViewer_ShouldCallDaoOnce" computerName="HARSHU" duration="00:00:00.0952870" startTime="2026-12-14T09:32:37.0980168+05:30" endTime="2026-12-14T09:32:37.1933027+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a2c01faa-02c9-4a9e-8ad5-f96fe80ca2e1" />
+    <UnitTestResult executionId="9e18b128-c703-44ba-82b6-5b8b927d91ac" testId="19debe7c-af79-88a1-c1e5-ac287f003b52" testName="GetAllActions_ShouldReturnAllActions" computerName="HARSHU" duration="00:00:00.0002810" startTime="2026-12-14T09:32:37.5227689+05:30" endTime="2026-12-14T09:32:37.5230499+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e18b128-c703-44ba-82b6-5b8b927d91ac" />
+    <UnitTestResult executionId="e4cb2f9c-f57d-4570-bf05-1855bc9c1bd9" testId="6a10b9ba-dd19-b5ce-ff7d-07917cde634b" testName="TC02_PostMessageWithBannedTerm_ShouldBeHidden" computerName="HARSHU" duration="00:00:00.0002190" startTime="2026-12-14T09:32:42.5731060+05:30" endTime="2026-12-14T09:32:42.5733247+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e4cb2f9c-f57d-4570-bf05-1855bc9c1bd9" />
+    <UnitTestResult executionId="112db86a-8082-4967-b441-589103335c2f" testId="4e6c485d-b836-e536-903e-ed1d73f18aa6" testName="EndStream_ShouldSuccessfullyEndLiveStream" computerName="HARSHU" duration="00:00:00.0017970" startTime="2026-12-14T09:32:37.5185801+05:30" endTime="2026-12-14T09:32:37.5203774+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="112db86a-8082-4967-b441-589103335c2f" />
+    <UnitTestResult executionId="8df21f66-78f6-4ada-ac5f-b80d426656ea" testId="5ec8dab0-6a37-ebf2-8a08-33e7c96b0de3" testName="BanViewer_ShouldRejectInvalidDuration(-1)" computerName="HARSHU" duration="00:00:00.0003460" startTime="2026-12-14T09:32:37.1938477+05:30" endTime="2026-12-14T09:32:37.1941938+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8df21f66-78f6-4ada-ac5f-b80d426656ea" />
+    <UnitTestResult executionId="90092a4f-fbe4-48e5-90e0-54b60278515b" testId="c5c13cf1-4ff5-8fdf-67ff-7fb31cc77f5d" testName="ScoreMessage_ShouldThrowExceptionForInvalidMessageId" computerName="HARSHU" duration="00:00:00.0007249" startTime="2026-12-14T09:32:42.5600524+05:30" endTime="2026-12-14T09:32:42.5607771+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="90092a4f-fbe4-48e5-90e0-54b60278515b" />
+    <UnitTestResult executionId="116672f2-5218-494a-9e8a-ed532e38d9a4" testId="4c90ffe3-45f4-ecaa-9b02-ebbe0a933b8a" testName="ScoreMessage_OnLiveStream_ShouldNotThrowException" computerName="HARSHU" duration="00:00:00.0004420" startTime="2026-12-14T09:32:42.5590752+05:30" endTime="2026-12-14T09:32:42.5595174+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="116672f2-5218-494a-9e8a-ed532e38d9a4" />
+    <UnitTestResult executionId="1592f01e-5136-4cae-9cc3-95cfa029ef2e" testId="681c5d90-2d54-6bbd-bd2c-66a9fde32ddb" testName="AllowMessage_ShouldChangeStatusToVisible" computerName="HARSHU" duration="00:00:00.0015020" startTime="2026-12-14T09:32:37.0930797+05:30" endTime="2026-12-14T09:32:37.0945815+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1592f01e-5136-4cae-9cc3-95cfa029ef2e" />
+    <UnitTestResult executionId="6dc680f2-62df-4b43-b85f-c7c2cbd9c07c" testId="24b75f5d-b14a-0a23-866d-12efa47a01af" testName="AllowMessage_OnLiveStream_ShouldNotThrowException" computerName="HARSHU" duration="00:00:00.0019460" startTime="2026-12-14T09:32:37.0911169+05:30" endTime="2026-12-14T09:32:37.0930625+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6dc680f2-62df-4b43-b85f-c7c2cbd9c07c" />
+    <UnitTestResult executionId="9df2c6ad-e913-4484-b618-5beffcf35654" testId="8751380d-dc26-c040-abc5-c9e8aeb57cfd" testName="HideMessage_ShouldThrowExceptionForInvalidMessageId" computerName="HARSHU" duration="00:00:00.0002200" startTime="2026-12-14T09:32:37.5235816+05:30" endTime="2026-12-14T09:32:37.5238018+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9df2c6ad-e913-4484-b618-5beffcf35654" />
+    <UnitTestResult executionId="f4180ae5-a53e-48d4-9789-6c203a89e0ce" testId="37c12572-9217-17b2-1ec2-4d72ce0a293c" testName="LiftBan_OnEndedStream_ShouldThrowException" computerName="HARSHU" duration="00:00:00.0003410" startTime="2026-12-14T09:32:37.5238092+05:30" endTime="2026-12-14T09:32:37.5241495+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f4180ae5-a53e-48d4-9789-6c203a89e0ce" />
+    <UnitTestResult executionId="5b6c7176-66fa-4434-8694-4b5adda22058" testId="c983a49e-6669-64b9-170f-4945a1b65f89" testName="LiftBan_ShouldAllowViewerToPostMessage" computerName="HARSHU" duration="00:00:00.0002320" startTime="2026-12-14T09:32:37.5246299+05:30" endTime="2026-12-14T09:32:37.5248613+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b6c7176-66fa-4434-8694-4b5adda22058" />
+    <UnitTestResult executionId="319c8b91-87ac-4383-bca2-001df4e5cbd8" testId="194edc5a-9db0-66c9-6d92-d30fa81e8da6" testName="EndStream_ShouldEndExistingStream" computerName="HARSHU" duration="00:00:00.3238640" startTime="2026-12-14T09:32:37.1946713+05:30" endTime="2026-12-14T09:32:37.5185346+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="319c8b91-87ac-4383-bca2-001df4e5cbd8" />
+    <UnitTestResult executionId="7a5204e3-f00d-4ddf-bc6b-0d1320cd42c0" testId="d872bf15-e6a5-3506-6c15-cbf2d8968624" testName="ModerationPipeline_ShouldProcessMessagesWithinOneSecond" computerName="HARSHU" duration="00:00:05.0321109" startTime="2026-12-14T09:32:37.5248694+05:30" endTime="2026-12-14T09:32:42.5569923+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7a5204e3-f00d-4ddf-bc6b-0d1320cd42c0">
+      <Output>
+        <StdOut>========== TC10 PERFORMANCE RESULTS ==========&#xD;
+Total Streams: 50&#xD;
+Consumer Workers: 10&#xD;
+Total Messages: 2239&#xD;
+Messages Per Second: 447.80&#xD;
+Average Latency: 1.39 ms&#xD;
+Maximum Latency: 9.64 ms&#xD;
+Messages Below 1 Second: 2239&#xD;
+Messages Above 1 Second: 0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a8435ddd-ddbb-44f3-9a76-eca634249bf9" testId="f708d816-c5cb-33d2-6f37-b5d482962d93" testName="TC06_ModerationRules_ShouldSupportPolymorphism" computerName="HARSHU" duration="00:00:00.0001870" startTime="2026-12-14T09:32:42.5761088+05:30" endTime="2026-12-14T09:32:42.5762959+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a8435ddd-ddbb-44f3-9a76-eca634249bf9" />
+    <UnitTestResult executionId="c2185941-1fa3-4329-ab6f-a587d722af38" testId="d15d5829-505e-1286-c211-14f355cbc5b9" testName="HideMessage_ShouldChangeStatusToHidden" computerName="HARSHU" duration="00:00:00.0001820" startTime="2026-12-14T09:32:37.5233929+05:30" endTime="2026-12-14T09:32:37.5235747+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c2185941-1fa3-4329-ab6f-a587d722af38" />
+    <UnitTestResult executionId="956322b2-e19c-462a-8c2a-8097d20e7437" testId="426c4cc6-a6f1-616a-7e12-248b6799156f" testName="TC01_PostCleanMessage_ShouldRemainVisible" computerName="HARSHU" duration="00:00:00.0009930" startTime="2026-12-14T09:32:42.5720865+05:30" endTime="2026-12-14T09:32:42.5730789+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="956322b2-e19c-462a-8c2a-8097d20e7437" />
+    <UnitTestResult executionId="0e68ba02-93a3-41f6-b55e-1094b0542cbe" testId="13ffded0-eb56-4fc3-e18c-9e6d322b0fa6" testName="LiftBan_OnLiveStream_ShouldNotThrowException" computerName="HARSHU" duration="00:00:00.0004620" startTime="2026-12-14T09:32:37.5241588+05:30" endTime="2026-12-14T09:32:37.5246211+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0e68ba02-93a3-41f6-b55e-1094b0542cbe" />
+    <UnitTestResult executionId="65d02097-ea5e-4fc6-9f1c-e764404d363a" testId="9aaebb96-c467-6bac-0de7-7f1bee8a27de" testName="PostMessage_ShouldAcceptValidMessage" computerName="HARSHU" duration="00:00:00.0006849" startTime="2026-12-14T09:32:42.5570260+05:30" endTime="2026-12-14T09:32:42.5577106+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="65d02097-ea5e-4fc6-9f1c-e764404d363a" />
+    <UnitTestResult executionId="f6c1de2c-f7a3-4cfc-a7f9-bd1604926398" testId="a9193ea3-2660-f673-409a-da2cd46a1b47" testName="TC05_PostMessageToEndedStream_ShouldThrowException" computerName="HARSHU" duration="00:00:00.0002960" startTime="2026-12-14T09:32:42.5758016+05:30" endTime="2026-12-14T09:32:42.5760976+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f6c1de2c-f7a3-4cfc-a7f9-bd1604926398" />
+    <UnitTestResult executionId="c84f18b0-6891-4972-9232-3d95330cb62c" testId="90128bb3-bc2a-fcd3-3733-ea2928b773fd" testName="TC04_BannedViewer_ShouldThrowViewerBannedException" computerName="HARSHU" duration="00:00:00.0011440" startTime="2026-12-14T09:32:42.5746295+05:30" endTime="2026-12-14T09:32:42.5757727+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c84f18b0-6891-4972-9232-3d95330cb62c" />
+    <UnitTestResult executionId="f352c3b4-0395-423b-a738-028f93228c39" testId="62adf339-12be-2896-5ee5-152eff298a62" testName="GetAllMessages_ShouldReturnAllMessages" computerName="HARSHU" duration="00:00:00.0003270" startTime="2026-12-14T09:32:37.5230580+05:30" endTime="2026-12-14T09:32:37.5233848+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f352c3b4-0395-423b-a738-028f93228c39" />
+    <UnitTestResult executionId="39047ac8-53af-4159-adac-2387d1461158" testId="4c343668-e64a-111d-b697-f9a76a09b128" testName="TC03_BorderlineMessage_ShouldBeEscalated" computerName="HARSHU" duration="00:00:00.0012650" startTime="2026-12-14T09:32:42.5733367+05:30" endTime="2026-12-14T09:32:42.5746012+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39047ac8-53af-4159-adac-2387d1461158" />
+    <UnitTestResult executionId="18c95460-7de8-4500-b546-4839579eaf84" testId="4bd056a7-e92b-1ef1-9f0b-bed5394a7d14" testName="EscalateToHumanMod_ShouldThrowExceptionForInvalidMessageId" computerName="HARSHU" duration="00:00:00.0002980" startTime="2026-12-14T09:32:37.5224629+05:30" endTime="2026-12-14T09:32:37.5227607+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="18c95460-7de8-4500-b546-4839579eaf84" />
+    <UnitTestResult executionId="88394bf5-09a2-41c6-bc05-3711031a9382" testId="a54c6563-fc11-513d-8461-af25081a3f31" testName="StreamHealth_ShouldCalculateMetricsConcurrently" computerName="HARSHU" duration="00:00:00.0122590" startTime="2026-12-14T09:32:37.0550902+05:30" endTime="2026-12-14T09:32:37.0673483+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88394bf5-09a2-41c6-bc05-3711031a9382" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TC07_GetRepeatOffenders_ShouldIdentifyRepeatedViewers" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="c75ecaf3-713d-f27a-c3eb-80715c291c83">
+      <Execution id="f0f2c735-709b-4ca1-ae39-2b71aad4258d" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="TC07_GetRepeatOffenders_ShouldIdentifyRepeatedViewers" />
+    </UnitTest>
+    <UnitTest name="EscalateToHumanMod_ShouldChangeStatusToEscalated" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="f90b6cfc-e4c9-930c-6713-7393b62f571d">
+      <Execution id="fe176a9b-b85a-478d-8d4a-e7c22da8fda2" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="EscalateToHumanMod_ShouldChangeStatusToEscalated" />
+    </UnitTest>
+    <UnitTest name="TC02_PostMessageWithBannedTerm_ShouldBeHidden" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="6a10b9ba-dd19-b5ce-ff7d-07917cde634b">
+      <Execution id="e4cb2f9c-f57d-4570-bf05-1855bc9c1bd9" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="TC02_PostMessageWithBannedTerm_ShouldBeHidden" />
+    </UnitTest>
+    <UnitTest name="EndStream_ShouldEndExistingStream" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="194edc5a-9db0-66c9-6d92-d30fa81e8da6">
+      <Execution id="319c8b91-87ac-4383-bca2-001df4e5cbd8" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="EndStream_ShouldEndExistingStream" />
+    </UnitTest>
+    <UnitTest name="StreamHealth_ShouldCalculateMetricsConcurrently" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="a54c6563-fc11-513d-8461-af25081a3f31">
+      <Execution id="88394bf5-09a2-41c6-bc05-3711031a9382" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.Sprint3AcceptanceTests" name="StreamHealth_ShouldCalculateMetricsConcurrently" />
+    </UnitTest>
+    <UnitTest name="BanViewer_OnEndedStream_ShouldThrowException" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="c9b321d6-f92b-ac79-7b36-1bc048bff7ed">
+      <Execution id="c77708d0-e442-4316-99d2-f8b92b177c35" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="BanViewer_OnEndedStream_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="HideMessage_ShouldThrowExceptionForInvalidMessageId" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="8751380d-dc26-c040-abc5-c9e8aeb57cfd">
+      <Execution id="9df2c6ad-e913-4484-b618-5beffcf35654" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="HideMessage_ShouldThrowExceptionForInvalidMessageId" />
+    </UnitTest>
+    <UnitTest name="EndStream_ShouldThrowExceptionForInvalidStream" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="f059dbdc-26a5-6667-e234-8676c103fbc8">
+      <Execution id="94c7dba0-a227-4633-aac2-d1dfd4b28cb5" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="EndStream_ShouldThrowExceptionForInvalidStream" />
+    </UnitTest>
+    <UnitTest name="TC01_PostCleanMessage_ShouldRemainVisible" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="426c4cc6-a6f1-616a-7e12-248b6799156f">
+      <Execution id="956322b2-e19c-462a-8c2a-8097d20e7437" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="TC01_PostCleanMessage_ShouldRemainVisible" />
+    </UnitTest>
+    <UnitTest name="BanViewer_ShouldRejectInvalidDuration(-1)" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="5ec8dab0-6a37-ebf2-8a08-33e7c96b0de3">
+      <Execution id="8df21f66-78f6-4ada-ac5f-b80d426656ea" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="BanViewer_ShouldRejectInvalidDuration(-1)" />
+    </UnitTest>
+    <UnitTest name="BanViewer_ShouldRejectInvalidDuration(0)" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="4df1ea4e-463a-139c-04d2-21e5180fe1b6">
+      <Execution id="51bb4920-9b07-4028-9ff8-1b7dd81db5ee" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="BanViewer_ShouldRejectInvalidDuration(0)" />
+    </UnitTest>
+    <UnitTest name="TC05_PostMessageToEndedStream_ShouldThrowException" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="a9193ea3-2660-f673-409a-da2cd46a1b47">
+      <Execution id="f6c1de2c-f7a3-4cfc-a7f9-bd1604926398" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="TC05_PostMessageToEndedStream_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="ScoreMessage_OnLiveStream_ShouldNotThrowException" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="4c90ffe3-45f4-ecaa-9b02-ebbe0a933b8a">
+      <Execution id="116672f2-5218-494a-9e8a-ed532e38d9a4" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="ScoreMessage_OnLiveStream_ShouldNotThrowException" />
+    </UnitTest>
+    <UnitTest name="TC07_GetUnhealthiestStreams_ShouldReturnHighestModerationActivity" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="a46d25b3-24f3-9b18-f54b-73796181e36b">
+      <Execution id="3dd248b2-ea3f-47a3-85e9-f87d8bb35905" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="TC07_GetUnhealthiestStreams_ShouldReturnHighestModerationActivity" />
+    </UnitTest>
+    <UnitTest name="TC04_BannedViewer_ShouldThrowViewerBannedException" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="90128bb3-bc2a-fcd3-3733-ea2928b773fd">
+      <Execution id="c84f18b0-6891-4972-9232-3d95330cb62c" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="TC04_BannedViewer_ShouldThrowViewerBannedException" />
+    </UnitTest>
+    <UnitTest name="LiftBan_ShouldAllowViewerToPostMessage" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="c983a49e-6669-64b9-170f-4945a1b65f89">
+      <Execution id="5b6c7176-66fa-4434-8694-4b5adda22058" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="LiftBan_ShouldAllowViewerToPostMessage" />
+    </UnitTest>
+    <UnitTest name="ScoreMessage_OnEndedStream_ShouldThrowException" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="09d0de50-6ab0-2954-9ae5-1d53df5803fd">
+      <Execution id="2b7451f5-e776-4ed9-a8d1-ef5da10d495a" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="ScoreMessage_OnEndedStream_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="ScoreMessage_ShouldReturnCorrectScore" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="c1baea04-464c-74d6-5518-9ba3def1186b">
+      <Execution id="29500edf-aa42-41ad-93cd-68646c2dbd51" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="ScoreMessage_ShouldReturnCorrectScore" />
+    </UnitTest>
+    <UnitTest name="EndStream_AlreadyEnded_ShouldThrowException" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="bce13071-7c64-c480-a40e-b5bb61724d27">
+      <Execution id="e0acdcc9-1543-4bde-9b67-6903b14e925b" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="EndStream_AlreadyEnded_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="BanViewer_ShouldCallDaoOnce" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="e645c600-677e-8026-5259-f6a6fbc0ecc1">
+      <Execution id="a2c01faa-02c9-4a9e-8ad5-f96fe80ca2e1" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="BanViewer_ShouldCallDaoOnce" />
+    </UnitTest>
+    <UnitTest name="PostMessage_ShouldThrowExceptionForInvalidStream" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="9e30ec24-c01a-fb2b-267a-17c8c9bb6004">
+      <Execution id="7d202e24-d86f-4aaf-b21f-d2a2a4b6f132" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="PostMessage_ShouldThrowExceptionForInvalidStream" />
+    </UnitTest>
+    <UnitTest name="PostMessage_ShouldAcceptValidMessage" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="9aaebb96-c467-6bac-0de7-7f1bee8a27de">
+      <Execution id="65d02097-ea5e-4fc6-9f1c-e764404d363a" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="PostMessage_ShouldAcceptValidMessage" />
+    </UnitTest>
+    <UnitTest name="LiftBan_OnLiveStream_ShouldNotThrowException" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="13ffded0-eb56-4fc3-e18c-9e6d322b0fa6">
+      <Execution id="0e68ba02-93a3-41f6-b55e-1094b0542cbe" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="LiftBan_OnLiveStream_ShouldNotThrowException" />
+    </UnitTest>
+    <UnitTest name="TC03_BorderlineMessage_ShouldBeEscalated" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="4c343668-e64a-111d-b697-f9a76a09b128">
+      <Execution id="39047ac8-53af-4159-adac-2387d1461158" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="TC03_BorderlineMessage_ShouldBeEscalated" />
+    </UnitTest>
+    <UnitTest name="TC06_ModerationRules_ShouldSupportPolymorphism" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="f708d816-c5cb-33d2-6f37-b5d482962d93">
+      <Execution id="a8435ddd-ddbb-44f3-9a76-eca634249bf9" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="TC06_ModerationRules_ShouldSupportPolymorphism" />
+    </UnitTest>
+    <UnitTest name="EscalateToHumanMod_ShouldThrowExceptionForInvalidMessageId" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="4bd056a7-e92b-1ef1-9f0b-bed5394a7d14">
+      <Execution id="18c95460-7de8-4500-b546-4839579eaf84" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="EscalateToHumanMod_ShouldThrowExceptionForInvalidMessageId" />
+    </UnitTest>
+    <UnitTest name="AllowMessage_OnEndedStream_ShouldThrowException" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="9560a1fb-9861-816e-240d-201590f185be">
+      <Execution id="a1a46063-2271-41db-8020-01960bd37de1" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="AllowMessage_OnEndedStream_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="ScoreMessage_ShouldThrowExceptionForInvalidMessageId" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="c5c13cf1-4ff5-8fdf-67ff-7fb31cc77f5d">
+      <Execution id="90092a4f-fbe4-48e5-90e0-54b60278515b" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="ScoreMessage_ShouldThrowExceptionForInvalidMessageId" />
+    </UnitTest>
+    <UnitTest name="TC07_GetActionCountByType_ShouldReturnCorrectCounts" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="3bc04458-7cad-cfbb-d755-a6bd89ca0d8b">
+      <Execution id="11b087c4-0dc5-4b25-bc50-bbb5d94acbeb" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="TC07_GetActionCountByType_ShouldReturnCorrectCounts" />
+    </UnitTest>
+    <UnitTest name="GetAllActions_ShouldReturnAllActions" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="19debe7c-af79-88a1-c1e5-ac287f003b52">
+      <Execution id="9e18b128-c703-44ba-82b6-5b8b927d91ac" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="GetAllActions_ShouldReturnAllActions" />
+    </UnitTest>
+    <UnitTest name="EscalationFanOut_ShouldNotifyBothDestinations" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="01632e02-da0b-5cec-e52c-e5494062c3f5">
+      <Execution id="b74f7eff-43b7-4479-bef4-c44c51f1e672" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.Sprint3AcceptanceTests" name="EscalationFanOut_ShouldNotifyBothDestinations" />
+    </UnitTest>
+    <UnitTest name="HideMessage_ShouldChangeStatusToHidden" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="d15d5829-505e-1286-c211-14f355cbc5b9">
+      <Execution id="c2185941-1fa3-4329-ab6f-a587d722af38" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="HideMessage_ShouldChangeStatusToHidden" />
+    </UnitTest>
+    <UnitTest name="GetAllMessages_ShouldReturnAllMessages" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="62adf339-12be-2896-5ee5-152eff298a62">
+      <Execution id="f352c3b4-0395-423b-a738-028f93228c39" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="GetAllMessages_ShouldReturnAllMessages" />
+    </UnitTest>
+    <UnitTest name="AllowMessage_ShouldThrowExceptionForInvalidMessageId" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="9f7abba6-9c04-cddd-b07f-d642b17ef92b">
+      <Execution id="5dcd5647-0ab6-4105-912c-368faf7f7fdc" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="AllowMessage_ShouldThrowExceptionForInvalidMessageId" />
+    </UnitTest>
+    <UnitTest name="BanViewer_ShouldRejectInvalidDuration(-10)" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="abe04d9f-7025-0df1-5440-360b469ba321">
+      <Execution id="353c3d6a-3e12-4aba-a00b-aaf013ccf5c0" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="BanViewer_ShouldRejectInvalidDuration(-10)" />
+    </UnitTest>
+    <UnitTest name="AllowMessage_ShouldChangeStatusToVisible" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="681c5d90-2d54-6bbd-bd2c-66a9fde32ddb">
+      <Execution id="1592f01e-5136-4cae-9cc3-95cfa029ef2e" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="AllowMessage_ShouldChangeStatusToVisible" />
+    </UnitTest>
+    <UnitTest name="BanViewer_OnLiveStream_ShouldNotThrowException" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="c5c18bd6-1afc-6dce-2733-e0fd7330f5ef">
+      <Execution id="dff3d1a2-d61a-4337-a31a-5f7f72c38845" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="BanViewer_OnLiveStream_ShouldNotThrowException" />
+    </UnitTest>
+    <UnitTest name="AllowMessage_OnLiveStream_ShouldNotThrowException" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="24b75f5d-b14a-0a23-866d-12efa47a01af">
+      <Execution id="6dc680f2-62df-4b43-b85f-c7c2cbd9c07c" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="AllowMessage_OnLiveStream_ShouldNotThrowException" />
+    </UnitTest>
+    <UnitTest name="ModerationPipeline_ShouldProcessMessagesWithinOneSecond" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="d872bf15-e6a5-3506-6c15-cbf2d8968624">
+      <Execution id="7a5204e3-f00d-4ddf-bc6b-0d1320cd42c0" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="ModerationPipeline_ShouldProcessMessagesWithinOneSecond" />
+    </UnitTest>
+    <UnitTest name="EndStream_ShouldSuccessfullyEndLiveStream" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="4e6c485d-b836-e536-903e-ed1d73f18aa6">
+      <Execution id="112db86a-8082-4967-b441-589103335c2f" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="EndStream_ShouldSuccessfullyEndLiveStream" />
+    </UnitTest>
+    <UnitTest name="StartStream_ShouldCreateNewStream" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="c9c7413d-a54b-b935-8fe8-f39b0a296e69">
+      <Execution id="6e1b8ab7-3c63-4e44-9072-2a26ba679451" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="StartStream_ShouldCreateNewStream" />
+    </UnitTest>
+    <UnitTest name="LiftBan_OnEndedStream_ShouldThrowException" storage="d:\hexaware training\c#\streamguide\streamguide.nunittests\bin\debug\net10.0\streamguide.nunittests.dll" id="37c12572-9217-17b2-1ec2-4d72ce0a293c">
+      <Execution id="f4180ae5-a53e-48d4-9789-6c203a89e0ce" />
+      <TestMethod codeBase="D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="StreamGuide.NUnitTests.StreamGuardTests" name="LiftBan_OnEndedStream_ShouldThrowException" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="09d0de50-6ab0-2954-9ae5-1d53df5803fd" executionId="2b7451f5-e776-4ed9-a8d1-ef5da10d495a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f7abba6-9c04-cddd-b07f-d642b17ef92b" executionId="5dcd5647-0ab6-4105-912c-368faf7f7fdc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4df1ea4e-463a-139c-04d2-21e5180fe1b6" executionId="51bb4920-9b07-4028-9ff8-1b7dd81db5ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c9b321d6-f92b-ac79-7b36-1bc048bff7ed" executionId="c77708d0-e442-4316-99d2-f8b92b177c35" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e30ec24-c01a-fb2b-267a-17c8c9bb6004" executionId="7d202e24-d86f-4aaf-b21f-d2a2a4b6f132" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3bc04458-7cad-cfbb-d755-a6bd89ca0d8b" executionId="11b087c4-0dc5-4b25-bc50-bbb5d94acbeb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bce13071-7c64-c480-a40e-b5bb61724d27" executionId="e0acdcc9-1543-4bde-9b67-6903b14e925b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c5c18bd6-1afc-6dce-2733-e0fd7330f5ef" executionId="dff3d1a2-d61a-4337-a31a-5f7f72c38845" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c1baea04-464c-74d6-5518-9ba3def1186b" executionId="29500edf-aa42-41ad-93cd-68646c2dbd51" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c9c7413d-a54b-b935-8fe8-f39b0a296e69" executionId="6e1b8ab7-3c63-4e44-9072-2a26ba679451" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="abe04d9f-7025-0df1-5440-360b469ba321" executionId="353c3d6a-3e12-4aba-a00b-aaf013ccf5c0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c75ecaf3-713d-f27a-c3eb-80715c291c83" executionId="f0f2c735-709b-4ca1-ae39-2b71aad4258d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f059dbdc-26a5-6667-e234-8676c103fbc8" executionId="94c7dba0-a227-4633-aac2-d1dfd4b28cb5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9560a1fb-9861-816e-240d-201590f185be" executionId="a1a46063-2271-41db-8020-01960bd37de1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01632e02-da0b-5cec-e52c-e5494062c3f5" executionId="b74f7eff-43b7-4479-bef4-c44c51f1e672" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f90b6cfc-e4c9-930c-6713-7393b62f571d" executionId="fe176a9b-b85a-478d-8d4a-e7c22da8fda2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a46d25b3-24f3-9b18-f54b-73796181e36b" executionId="3dd248b2-ea3f-47a3-85e9-f87d8bb35905" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e645c600-677e-8026-5259-f6a6fbc0ecc1" executionId="a2c01faa-02c9-4a9e-8ad5-f96fe80ca2e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19debe7c-af79-88a1-c1e5-ac287f003b52" executionId="9e18b128-c703-44ba-82b6-5b8b927d91ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6a10b9ba-dd19-b5ce-ff7d-07917cde634b" executionId="e4cb2f9c-f57d-4570-bf05-1855bc9c1bd9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4e6c485d-b836-e536-903e-ed1d73f18aa6" executionId="112db86a-8082-4967-b441-589103335c2f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ec8dab0-6a37-ebf2-8a08-33e7c96b0de3" executionId="8df21f66-78f6-4ada-ac5f-b80d426656ea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c5c13cf1-4ff5-8fdf-67ff-7fb31cc77f5d" executionId="90092a4f-fbe4-48e5-90e0-54b60278515b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4c90ffe3-45f4-ecaa-9b02-ebbe0a933b8a" executionId="116672f2-5218-494a-9e8a-ed532e38d9a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="681c5d90-2d54-6bbd-bd2c-66a9fde32ddb" executionId="1592f01e-5136-4cae-9cc3-95cfa029ef2e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="24b75f5d-b14a-0a23-866d-12efa47a01af" executionId="6dc680f2-62df-4b43-b85f-c7c2cbd9c07c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8751380d-dc26-c040-abc5-c9e8aeb57cfd" executionId="9df2c6ad-e913-4484-b618-5beffcf35654" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="37c12572-9217-17b2-1ec2-4d72ce0a293c" executionId="f4180ae5-a53e-48d4-9789-6c203a89e0ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c983a49e-6669-64b9-170f-4945a1b65f89" executionId="5b6c7176-66fa-4434-8694-4b5adda22058" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="194edc5a-9db0-66c9-6d92-d30fa81e8da6" executionId="319c8b91-87ac-4383-bca2-001df4e5cbd8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d872bf15-e6a5-3506-6c15-cbf2d8968624" executionId="7a5204e3-f00d-4ddf-bc6b-0d1320cd42c0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f708d816-c5cb-33d2-6f37-b5d482962d93" executionId="a8435ddd-ddbb-44f3-9a76-eca634249bf9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d15d5829-505e-1286-c211-14f355cbc5b9" executionId="c2185941-1fa3-4329-ab6f-a587d722af38" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="426c4cc6-a6f1-616a-7e12-248b6799156f" executionId="956322b2-e19c-462a-8c2a-8097d20e7437" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13ffded0-eb56-4fc3-e18c-9e6d322b0fa6" executionId="0e68ba02-93a3-41f6-b55e-1094b0542cbe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9aaebb96-c467-6bac-0de7-7f1bee8a27de" executionId="65d02097-ea5e-4fc6-9f1c-e764404d363a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9193ea3-2660-f673-409a-da2cd46a1b47" executionId="f6c1de2c-f7a3-4cfc-a7f9-bd1604926398" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="90128bb3-bc2a-fcd3-3733-ea2928b773fd" executionId="c84f18b0-6891-4972-9232-3d95330cb62c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="62adf339-12be-2896-5ee5-152eff298a62" executionId="f352c3b4-0395-423b-a738-028f93228c39" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4c343668-e64a-111d-b697-f9a76a09b128" executionId="39047ac8-53af-4159-adac-2387d1461158" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4bd056a7-e92b-1ef1-9f0b-bed5394a7d14" executionId="18c95460-7de8-4500-b546-4839579eaf84" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a54c6563-fc11-513d-8461-af25081a3f31" executionId="88394bf5-09a2-41c6-bc05-3711031a9382" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="42" executed="42" passed="42" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 5.0.0.0: Test execution started&#xD;
+Running all tests in D:\HEXAWARE TRAINING\C#\StreamGuide\StreamGuide.NUnitTests\bin\Debug\net10.0\StreamGuide.NUnitTests.dll&#xD;
+   NUnit3TestExecutor discovered 42 of 42 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+========== TC10 PERFORMANCE RESULTS ==========&#xD;
+Total Streams: 50&#xD;
+Consumer Workers: 10&#xD;
+Total Messages: 2239&#xD;
+Messages Per Second: 447.80&#xD;
+Average Latency: 1.39 ms&#xD;
+Maximum Latency: 9.64 ms&#xD;
+Messages Below 1 Second: 2239&#xD;
+Messages Above 1 Second: 0&#xD;
+&#xD;
+NUnit Adapter 5.0.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="HARSHU" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="HARSHU\coverage.cobertura.xml"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>

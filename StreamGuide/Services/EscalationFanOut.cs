@@ -48,5 +48,15 @@ namespace StreamGuide.Services
                 Console.WriteLine(eventMessage);
             }
         }
+        public ChatMessage[] GetModeratorQueue()
+        {
+            return moderatorQueue.ToArray();
+        }
+
+        public string[] GetStreamerEvents()
+        {
+            return streamerEvents.ToArray();
+        }
+
     }
 }

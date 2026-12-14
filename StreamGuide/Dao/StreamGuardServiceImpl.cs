@@ -55,6 +55,18 @@ namespace StreamGuide.Dao
 
             return message;
         }
+        // Validate whether a stream exists and is live
+        private void ValidateLiveStream(int streamId)
+        {
+            var stream = streams.Find(
+                s => s.StreamID == streamId);
+
+            if (stream == null || stream.Status != "Live")
+            {
+                throw new StreamNotLiveException(
+                    "Stream not found or already ended.");
+            }
+        }
 
         // Add Viewer
         public void AddViewer(Viewer viewer)
@@ -115,10 +127,11 @@ namespace StreamGuide.Dao
 
         // Post Message
         public ChatMessage PostMessage(
-            int streamId, int viewerId, string content)
+      int streamId, int viewerId, string content)
         {
             ChatMessage message;
             int score;
+            bool shouldNotify = false;
 
             lock (serviceLock)
             {
@@ -181,7 +194,7 @@ namespace StreamGuide.Dao
                         DateTime.Now
                     ));
 
-                    _ = escalationFanOut.NotifyAsync(message);
+                    shouldNotify = true;
                 }
                 else
                 {
@@ -189,15 +202,27 @@ namespace StreamGuide.Dao
                 }
             }
 
+            // Wait until both notifications are completed.
+            if (shouldNotify)
+            {
+                escalationFanOut.NotifyAsync(message)
+                    .GetAwaiter()
+                    .GetResult();
+            }
+
             return message;
         }
 
+     
         // Score Message
         public int ScoreMessage(int messageId)
         {
             lock (serviceLock)
             {
                 ChatMessage message = FindMessage(messageId);
+
+                // Check whether the message belongs to a live stream
+                ValidateLiveStream(message.StreamID);
 
                 int totalScore = 0;
 
@@ -233,9 +258,11 @@ namespace StreamGuide.Dao
         // Escalate to Human Moderator
         public void EscalateToHumanMod(int messageId)
         {
+            ChatMessage message;
+
             lock (serviceLock)
             {
-                ChatMessage message = FindMessage(messageId);
+                message = FindMessage(messageId);
 
                 message.Status = "Escalated";
 
@@ -246,17 +273,23 @@ namespace StreamGuide.Dao
                     "Requires human moderator review",
                     DateTime.Now
                 ));
-
-                _ = escalationFanOut.NotifyAsync(message);
             }
+
+            escalationFanOut.NotifyAsync(message)
+                .GetAwaiter()
+                .GetResult();
         }
 
         // Allow Message
+   
         public void AllowMessage(int messageId)
         {
             lock (serviceLock)
             {
                 ChatMessage message = FindMessage(messageId);
+
+                // Validate whether the stream is live
+                ValidateLiveStream(message.StreamID);
 
                 message.Status = "Visible";
 
@@ -270,23 +303,29 @@ namespace StreamGuide.Dao
             }
         }
 
+
+
         // Ban Viewer
         public void BanViewer(
             int viewerId, int streamId, TimeSpan duration)
         {
+            // Step 1: Validate duration first
             if (duration <= TimeSpan.Zero)
             {
                 throw new ArgumentException(
                     "Ban duration must be greater than zero.");
             }
 
-            // Save ban through DAO if provided
-            streamGuardDao?.BanViewer(
-                viewerId, streamId, duration);
-
-            // Maintain in-memory ban
             lock (serviceLock)
             {
+                // Step 2: Validate stream
+                ValidateLiveStream(streamId);
+
+                // Step 3: Save ban through DAO if provided
+                streamGuardDao?.BanViewer(
+                    viewerId, streamId, duration);
+
+                // Step 4: Maintain in-memory ban
                 string banKey = $"{viewerId}_{streamId}";
 
                 bannedViewers[banKey] =
@@ -295,15 +334,20 @@ namespace StreamGuide.Dao
         }
 
         // Lift Ban
+
+
         public void LiftBan(int viewerId, int streamId)
         {
             lock (serviceLock)
             {
+                // Validate stream before lifting the ban
+                ValidateLiveStream(streamId);
+
                 string banKey = $"{viewerId}_{streamId}";
+
                 bannedViewers.Remove(banKey);
             }
         }
-
         // Get All Messages
         public List<ChatMessage> GetAllMessages()
         {

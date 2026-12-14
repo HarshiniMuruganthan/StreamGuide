@@ -14,7 +14,7 @@ namespace StreamGuide.Rules
         public RateLimitRule()
         {
             messageLimit = 5;
-            score = 0;
+            score = 20;
         }
 
         public RateLimitRule(int messageLimit, int score)
@@ -42,7 +42,8 @@ namespace StreamGuide.Rules
             set
             {
                 if (value < 0)
-                    throw new ArgumentException("Score cannot be negative");
+                    throw new ArgumentException(
+                        "Score cannot be negative");
 
                 score = value;
             }
@@ -55,16 +56,43 @@ namespace StreamGuide.Rules
             if (message == null || recentMessages == null)
                 return 0;
 
-            DateTime oneMinuteAgo = message.PostedAt.AddMinutes(-1);
+            // Check messages from the same viewer and stream
+            var viewerMessages = recentMessages
+                .Where(m =>
+                    m.ViewerID == message.ViewerID &&
+                    m.StreamID == message.StreamID &&
+                    m.PostedAt <= message.PostedAt)
+                .OrderByDescending(m => m.PostedAt)
+                .ToList();
 
-            int messageCount = recentMessages.Count(m =>
-                m.ViewerID == message.ViewerID &&
-                m.StreamID == message.StreamID &&
-                m.PostedAt >= oneMinuteAgo &&
-                m.PostedAt <= message.PostedAt
-            );
+            // 1. Normal rate-limit check
+            DateTime oneMinuteAgo =
+                message.PostedAt.AddMinutes(-1);
+
+            int messageCount = viewerMessages.Count(m =>
+                m.PostedAt >= oneMinuteAgo);
 
             if (messageCount > MessageLimit)
+                return Score;
+
+            // 2. Spam burst check: 3 or more messages in 2 seconds
+            DateTime twoSecondsAgo =
+                message.PostedAt.AddSeconds(-2);
+
+            int burstCount = viewerMessages.Count(m =>
+                m.PostedAt >= twoSecondsAgo);
+
+            if (burstCount >= 3)
+                return Score;
+
+            // 3. Repeated identical message check
+            int repeatedCount = viewerMessages.Count(m =>
+                string.Equals(
+                    m.Content,
+                    message.Content,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (repeatedCount >= 3)
                 return Score;
 
             return 0;
